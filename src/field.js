@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { glowTexture } from './sprite.js';
 
 // Reused scratch objects (never allocate inside the loop).
 const _dummy = new THREE.Object3D();
@@ -107,7 +108,7 @@ export class Field {
     for (let i = 0; i < this.BURST; i++) { this.burstVel.push(new THREE.Vector3()); this.burstPos[i * 3] = 9999; }
     const geo = new THREE.BufferGeometry();
     geo.setAttribute('position', new THREE.BufferAttribute(this.burstPos, 3));
-    const mat = new THREE.PointsMaterial({ color: 0xcffff0, size: 0.22, transparent: true, opacity: 0.95, blending: THREE.AdditiveBlending, depthWrite: false });
+    const mat = new THREE.PointsMaterial({ color: 0xcffff0, size: 0.4, map: glowTexture(), transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending, depthWrite: false });
     this.burst = new THREE.Points(geo, mat);
     this.burst.frustumCulled = false;
     this.scene.add(this.burst);

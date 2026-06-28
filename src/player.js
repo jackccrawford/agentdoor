@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { glowTexture } from './sprite.js';
 
 const FORWARD = new THREE.Vector3(0, 0, -1);
 const UP = new THREE.Vector3(0, 1, 0);
@@ -88,7 +89,7 @@ export class Player {
     const geo = new THREE.BufferGeometry();
     geo.setAttribute('position', new THREE.BufferAttribute(this.trailPos, 3));
     const mat = new THREE.PointsMaterial({
-      color: 0x9ff4ff, size: 0.16, transparent: true, opacity: 0.6,
+      color: 0x7fe6ff, size: 0.34, map: glowTexture(), transparent: true, opacity: 0.32,
       depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: true,
     });
     this.trail = new THREE.Points(geo, mat);
@@ -163,7 +164,7 @@ export class Player {
     this.core.rotation.x += dt * 0.5;
 
     // Light drives every glowing surface + the carried light.
-    const lit = 0.15 + this.light * 2.6;
+    const lit = 0.15 + this.light * 1.7;
     this.coreMat.emissiveIntensity = lit + (this._hitFlash > 0 ? this._hitFlash * 3 : 0);
     this.pointLight.intensity = 4 + this.light * 22;
     this.pointLight.distance = 26 + this.light * 26;

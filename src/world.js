@@ -3,6 +3,7 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { glowTexture } from './sprite.js';
 
 // Deep-water palette, shading from near-surface teal to abyssal indigo.
 const SURFACE = new THREE.Color(0x0a3a52);
@@ -92,9 +93,10 @@ export class World {
     geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
     const mat = new THREE.PointsMaterial({
       color: 0x9fd8e8,
-      size: 0.09,
+      size: 0.16,
+      map: glowTexture(),
       transparent: true,
-      opacity: 0.55,
+      opacity: 0.5,
       depthWrite: false,
       blending: THREE.AdditiveBlending,
       sizeAttenuation: true,
@@ -111,9 +113,9 @@ export class World {
 
     this.bloom = new UnrealBloomPass(
       new THREE.Vector2(window.innerWidth, window.innerHeight),
-      0.9,   // strength (modulated live by player bioluminescence)
-      0.7,   // radius
-      0.18   // threshold — low, so emissive things bloom but the dark water doesn't
+      0.75,  // strength (modulated live by player bioluminescence)
+      0.65,  // radius
+      0.28   // threshold — high enough that bright things keep their colour instead of clipping white
     );
     this.composer.addPass(this.bloom);
     this.composer.addPass(new OutputPass());
@@ -149,7 +151,7 @@ export class World {
     this.fog.color.copy(this._tmpColor);
 
     // The player's own glow drives bloom intensity — dying literally dims the world.
-    this.bloom.strength = 0.55 + light01 * 0.95;
+    this.bloom.strength = 0.5 + light01 * 0.7;
   }
 
   render() {
