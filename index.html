@@ -77,6 +77,14 @@
       @keyframes pulse { 0%,100% { box-shadow: 0 0 0 rgba(111,240,255,0); } 50% { box-shadow: 0 0 30px rgba(111,240,255,0.35); } }
       .hint { margin-top: 30px; font-size: 12px; letter-spacing: 2px; color: #3c5a66; line-height: 2; }
       .hint b { color: var(--dim); font-weight: 600; }
+      .course-link {
+        display: inline-block; margin-top: 34px; pointer-events: auto;
+        font-size: 12px; letter-spacing: 3px; text-transform: uppercase;
+        color: var(--dim); text-decoration: none;
+        border-bottom: 1px solid rgba(74, 122, 140, 0.4);
+        padding-bottom: 3px; transition: color 0.25s ease, border-color 0.25s ease;
+      }
+      .course-link:hover { color: var(--glow); border-bottom-color: var(--glow); }
       .deadstat { margin-top: 24px; font-size: 16px; letter-spacing: 2px; color: #cfeffa; line-height: 1.9; }
       .deadstat span { color: var(--glow); }
       #loading { color: var(--dim); letter-spacing: 4px; font-size: 13px; }
@@ -109,6 +117,7 @@
       <div class="subtitle">your light went out</div>
       <div class="deadstat" id="finalstats"></div>
       <div class="prompt" id="retry">DESCEND AGAIN</div>
+      <a class="course-link" href="https://deeplight-course.netlify.app" target="_blank" rel="noopener">how this game works ↗</a>
     </div>
 
     <script type="module" src="/src/main.js"></script>
