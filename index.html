@@ -78,13 +78,27 @@
       .hint { margin-top: 30px; font-size: 12px; letter-spacing: 2px; color: #3c5a66; line-height: 2; }
       .hint b { color: var(--dim); font-weight: 600; }
       .course-link {
-        display: inline-block; margin-top: 34px; pointer-events: auto;
-        font-size: 12px; letter-spacing: 3px; text-transform: uppercase;
-        color: var(--dim); text-decoration: none;
-        border-bottom: 1px solid rgba(74, 122, 140, 0.4);
-        padding-bottom: 3px; transition: color 0.25s ease, border-color 0.25s ease;
+        display: inline-flex; align-items: center; gap: 12px;
+        margin-top: 40px; pointer-events: auto;
+        padding: 17px 42px; border-radius: 40px;
+        font-size: 15px; letter-spacing: 3px; text-transform: uppercase; font-weight: 600;
+        color: var(--glow); text-decoration: none;
+        border: 1.5px solid rgba(111, 240, 255, 0.55);
+        background: rgba(111, 240, 255, 0.06);
+        box-shadow: 0 0 26px rgba(111, 240, 255, 0.2), inset 0 0 18px rgba(111, 240, 255, 0.06);
+        animation: courseGlow 3.2s ease-in-out infinite;
+        transition: background 0.25s ease, box-shadow 0.25s ease, transform 0.15s ease;
       }
-      .course-link:hover { color: var(--glow); border-bottom-color: var(--glow); }
+      .course-link .cl-icon { font-size: 18px; }
+      .course-link:hover {
+        background: rgba(111, 240, 255, 0.16);
+        box-shadow: 0 0 44px rgba(111, 240, 255, 0.45), inset 0 0 26px rgba(111, 240, 255, 0.12);
+        transform: scale(1.05);
+      }
+      @keyframes courseGlow {
+        0%, 100% { box-shadow: 0 0 22px rgba(111, 240, 255, 0.16), inset 0 0 18px rgba(111, 240, 255, 0.05); }
+        50% { box-shadow: 0 0 38px rgba(111, 240, 255, 0.32), inset 0 0 22px rgba(111, 240, 255, 0.1); }
+      }
       .deadstat { margin-top: 24px; font-size: 16px; letter-spacing: 2px; color: #cfeffa; line-height: 1.9; }
       .deadstat span { color: var(--glow); }
       #loading { color: var(--dim); letter-spacing: 4px; font-size: 13px; }
@@ -117,7 +131,7 @@
       <div class="subtitle">your light went out</div>
       <div class="deadstat" id="finalstats"></div>
       <div class="prompt" id="retry">DESCEND AGAIN</div>
-      <a class="course-link" href="https://deeplight-course.netlify.app" target="_blank" rel="noopener">how this game works ↗</a>
+      <a class="course-link" href="https://deeplight-course.netlify.app" target="_blank" rel="noopener"><span class="cl-icon">✦</span> See how it's made</a>
     </div>
 
     <script type="module" src="/src/main.js"></script>

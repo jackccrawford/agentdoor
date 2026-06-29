@@ -24,7 +24,7 @@ export class HUD {
         <b>MOVE</b> &nbsp;steer with the mouse &nbsp;·&nbsp; <b>BOOST</b> &nbsp;hold click / space<br/>
         eat the cyan light to stay alive &nbsp;·&nbsp; the warm glow in the dark is hunting you
       </div>
-      <a class="course-link" href="https://deeplight-course.netlify.app" target="_blank" rel="noopener">how this game works ↗</a>`;
+      <a class="course-link" href="https://deeplight-course.netlify.app" target="_blank" rel="noopener"><span class="cl-icon">✦</span> See how it's made</a>`;
     document.getElementById('dive').addEventListener('click', onStart);
     this.el.retry.addEventListener('click', onStart);
   }
