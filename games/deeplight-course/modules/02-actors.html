@@ -1,0 +1,200 @@
+    <section class="module" id="module-2" style="background: var(--color-bg)">
+      <div class="module-content">
+        <header class="module-header animate-in">
+          <span class="module-number">02</span>
+          <h1 class="module-title">Meet the Actors</h1>
+          <p class="module-subtitle">DEEPLIGHT is six small files, each with exactly one job. Here's the cast.</p>
+        </header>
+
+        <div class="module-body">
+
+          <section class="screen animate-in">
+            <h2 class="screen-heading">A film crew, not a one-person show</h2>
+            <p>A film set works because nobody does everything. The director doesn't operate the boom mic; the lighting tech doesn't write the script. DEEPLIGHT is built the same way — six files, each a specialist.</p>
+
+            <div class="icon-rows stagger-children">
+              <div class="icon-row animate-in">
+                <div class="icon-circle" style="background: var(--color-actor-1)">🎬</div>
+                <div>
+                  <strong>main.js — the Director</strong>
+                  <p>Runs the show. Calls everyone else in the right order, every frame. Draws nothing itself.</p>
+                </div>
+              </div>
+              <div class="icon-row animate-in">
+                <div class="icon-circle" style="background: var(--color-actor-2)">🌊</div>
+                <div>
+                  <strong>world.js — Set &amp; Lighting</strong>
+                  <p>Owns the 3D scene, the fog, the camera, and the signature glow. If it's on screen, World drew it.</p>
+                </div>
+              </div>
+              <div class="icon-row animate-in">
+                <div class="icon-circle" style="background: var(--color-actor-3)">🪼</div>
+                <div>
+                  <strong>player.js — the Lead Actor</strong>
+                  <p>The jellyfish. Turns your mouse into swimming, carries the light, trails bubbles.</p>
+                </div>
+              </div>
+              <div class="icon-row animate-in">
+                <div class="icon-circle" style="background: var(--color-actor-5)">🌿</div>
+                <div>
+                  <strong>field.js — the Living Ocean</strong>
+                  <p>Every plankton and predator. Also decides, each frame, whether you ate or got bitten.</p>
+                </div>
+              </div>
+              <div class="icon-row animate-in">
+                <div class="icon-circle" style="background: var(--color-actor-4)">🔊</div>
+                <div>
+                  <strong>audio.js — Sound Design</strong>
+                  <p>Every sound, invented from scratch — no audio files. The drone, the blips, the thuds.</p>
+                </div>
+              </div>
+              <div class="icon-row animate-in">
+                <div class="icon-circle" style="background: var(--color-info)">📊</div>
+                <div>
+                  <strong>hud.js — the On-Screen Text</strong>
+                  <p>The score and depth at the corners of the screen. Just the words on the glass.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="screen animate-in">
+            <h2 class="screen-heading">Why split it up at all?</h2>
+            <div class="callout callout-accent animate-in">
+              <div class="callout-icon">💡</div>
+              <div class="callout-content">
+                <strong class="callout-title">Aha: "separation of concerns"</strong>
+                <p>Giving each file one job is the single most important habit in software. It means when the glow looks wrong, you know to open World — not hunt through one giant file. Engineers call this <span class="term" data-definition="Separation of concerns means each part of a program is responsible for one thing only. It makes code easier to change, because a fix lives in one obvious place instead of being tangled through everything. When directing an AI, you can say 'keep the audio logic separate from the rendering.'">separation of concerns</span>, and it's a phrase worth using out loud with an AI.</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="screen animate-in">
+            <h2 class="screen-heading">The Director hires the crew</h2>
+            <p>When the game first loads, <code>main.js</code> creates one of each crew member and hands them what they need. This is the entire setup:</p>
+
+            <div class="translation-block animate-in">
+              <div class="translation-code">
+                <span class="translation-label">CODE</span>
+                <pre><code><span class="code-line"><span class="code-keyword">this</span>.world = <span class="code-keyword">new</span> <span class="code-function">World</span>(document.<span class="code-function">getElementById</span>(<span class="code-string">'app'</span>));</span>
+<span class="code-line"><span class="code-keyword">this</span>.player = <span class="code-keyword">new</span> <span class="code-function">Player</span>(<span class="code-keyword">this</span>.world.scene);</span>
+<span class="code-line"><span class="code-keyword">this</span>.field = <span class="code-keyword">new</span> <span class="code-function">Field</span>(<span class="code-keyword">this</span>.world.scene);</span>
+<span class="code-line"><span class="code-keyword">this</span>.audio = <span class="code-keyword">new</span> <span class="code-function">Audio</span>();</span>
+<span class="code-line"><span class="code-keyword">this</span>.hud = <span class="code-keyword">new</span> <span class="code-function">HUD</span>();</span></code></pre>
+              </div>
+              <div class="translation-english">
+                <span class="translation-label">PLAIN ENGLISH</span>
+                <div class="translation-lines">
+                  <p class="tl">Build the World, and point it at the box on the page where the game should appear.</p>
+                  <p class="tl">Build the Player, and hand it the <span class="term" data-definition="The scene is the 3D world itself — an empty space you add objects, lights, and a camera to. Everything visible lives inside the scene. The Player and Field are given the same scene so they all draw into the same world.">scene</span> so it can add the jellyfish to the world.</p>
+                  <p class="tl">Build the Field, and hand it the same scene so plankton appear in the same water.</p>
+                  <p class="tl">Build the Audio. It needs nothing from anyone — it makes sound from nothing.</p>
+                  <p class="tl">Build the HUD — the score and depth text.</p>
+                </div>
+              </div>
+            </div>
+
+            <p>The word <code>new</code> means "make me one of these." After these five lines, the crew exists and the Director can start calling on them.</p>
+          </section>
+
+          <section class="screen animate-in">
+            <h2 class="screen-heading">Backstage, in their own words</h2>
+            <p>If the six files could talk before the show, here's how the introductions might go. Tap through it:</p>
+
+            <div class="chat-window" id="chat-actors">
+              <div class="chat-messages">
+                <div class="chat-message" data-msg="0" data-sender="game" style="display:none">
+                  <div class="chat-avatar" style="background: var(--color-actor-1)">🎬</div>
+                  <div class="chat-bubble">
+                    <span class="chat-sender" style="color: var(--color-actor-1)">Director (main.js)</span>
+                    <p>Places, everyone. I don't draw or sound anything myself — I just call each of you in the right order, about 60 times a second.</p>
+                  </div>
+                </div>
+                <div class="chat-message" data-msg="1" data-sender="world" style="display:none">
+                  <div class="chat-avatar" style="background: var(--color-actor-2)">🌊</div>
+                  <div class="chat-bubble">
+                    <span class="chat-sender" style="color: var(--color-actor-2)">World (world.js)</span>
+                    <p>I own the scene, the fog, the camera, and the glow. If you can see it, I painted it.</p>
+                  </div>
+                </div>
+                <div class="chat-message" data-msg="2" data-sender="player" style="display:none">
+                  <div class="chat-avatar" style="background: var(--color-actor-3)">🪼</div>
+                  <div class="chat-bubble">
+                    <span class="chat-sender" style="color: var(--color-actor-3)">Player (player.js)</span>
+                    <p>I'm the jellyfish. I turn the mouse into swimming, and I carry the light that lets everyone see the predators coming.</p>
+                  </div>
+                </div>
+                <div class="chat-message" data-msg="3" data-sender="field" style="display:none">
+                  <div class="chat-avatar" style="background: var(--color-actor-5)">🌿</div>
+                  <div class="chat-bubble">
+                    <span class="chat-sender" style="color: var(--color-actor-5)">Field (field.js)</span>
+                    <p>I'm all the life in the water — plankton and predators. Every frame I also check: did the jellyfish eat something, or get bitten?</p>
+                  </div>
+                </div>
+                <div class="chat-message" data-msg="4" data-sender="audio" style="display:none">
+                  <div class="chat-avatar" style="background: var(--color-actor-4)">🔊</div>
+                  <div class="chat-bubble">
+                    <span class="chat-sender" style="color: var(--color-actor-4)">Audio (audio.js)</span>
+                    <p>No sound files anywhere. I invent the drone, the blips and the thuds live, while you play.</p>
+                  </div>
+                </div>
+                <div class="chat-message" data-msg="5" data-sender="hud" style="display:none">
+                  <div class="chat-avatar" style="background: var(--color-info)">📊</div>
+                  <div class="chat-bubble">
+                    <span class="chat-sender" style="color: var(--color-info)">HUD (hud.js)</span>
+                    <p>I'm the simplest one. Score in the top-left, depth in the top-right. Just the words on the glass.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="chat-typing" style="display:none">
+                <div class="chat-avatar" id="chat-actors-typing-avatar">?</div>
+                <div class="chat-typing-dots">
+                  <span class="typing-dot"></span>
+                  <span class="typing-dot"></span>
+                  <span class="typing-dot"></span>
+                </div>
+              </div>
+
+              <div class="chat-controls">
+                <button class="btn chat-next-btn">Next Message</button>
+                <button class="btn chat-all-btn">Play All</button>
+                <button class="btn chat-reset-btn">Replay</button>
+                <span class="chat-progress"></span>
+              </div>
+            </div>
+          </section>
+
+          <section class="screen animate-in">
+            <h2 class="screen-heading">Check your understanding</h2>
+            <div class="quiz-container" id="quiz-module2">
+              <div class="quiz-question-block"
+                   data-correct="opt-c"
+                   data-explanation-right="Predators live in the Field — it owns every creature and how it moves. Knowing this means you can tell an AI 'in field.js, make the predators faster' instead of vaguely asking it to 'make the game harder.'"
+                   data-explanation-wrong="Think about whose job predators are. World only handles the scene, fog, camera, and glow. Player is just the jellyfish. The predators — and how fast they chase — live with all the other ocean life, in the Field.">
+                <h3 class="quiz-question">The predators feel too slow and you want them to chase harder. Which file do you tell the AI to open?</h3>
+                <div class="quiz-options">
+                  <button class="quiz-option" data-value="opt-a" onclick="selectOption(this)">
+                    <div class="quiz-option-radio"></div>
+                    <span><code>world.js</code> — it handles the scene and camera</span>
+                  </button>
+                  <button class="quiz-option" data-value="opt-b" onclick="selectOption(this)">
+                    <div class="quiz-option-radio"></div>
+                    <span><code>player.js</code> — it controls movement</span>
+                  </button>
+                  <button class="quiz-option" data-value="opt-c" onclick="selectOption(this)">
+                    <div class="quiz-option-radio"></div>
+                    <span><code>field.js</code> — it owns the predators and how they move</span>
+                  </button>
+                </div>
+                <div class="quiz-feedback"></div>
+              </div>
+
+              <button class="quiz-check-btn" onclick="checkQuiz('quiz-module2')">Check Answer</button>
+              <button class="quiz-reset-btn" onclick="resetQuiz('quiz-module2')">Try Again</button>
+            </div>
+          </section>
+
+        </div>
+      </div>
+    </section>

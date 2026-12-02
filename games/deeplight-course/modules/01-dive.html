@@ -1,0 +1,153 @@
+    <section class="module" id="module-1" style="background: var(--color-bg-warm)">
+      <div class="module-content">
+        <header class="module-header animate-in">
+          <span class="module-number">01</span>
+          <h1 class="module-title">Press DIVE</h1>
+          <p class="module-subtitle">You click one button and a whole world starts moving. Let's follow what happens.</p>
+        </header>
+
+        <div class="module-body">
+
+          <section class="screen animate-in">
+            <h2 class="screen-heading">First, what is this thing?</h2>
+            <p><strong>DEEPLIGHT</strong> is a game that runs entirely in your web browser — no app to install. You play a small glowing jellyfish sinking through dark water, eating cyan plankton to keep your own light from fading, while predators hunt you in the murk.</p>
+            <p>It is built with <span class="term" data-definition="A free code library that draws 3D graphics in a web browser. Instead of writing thousands of lines to talk to your graphics card directly, you tell Three.js 'put a glowing sphere here' and it handles the rest. When steering an AI, you would say 'use Three.js for the 3D rendering.'">Three.js</span> — a tool for drawing 3D scenes in a browser — and nothing else. No game engine, no downloads, no server doing the work. Everything happens on your own machine.</p>
+
+            <p style="text-align:center; margin: var(--space-8) 0;">
+              <a href="https://deeplight.netlify.app" target="_blank" rel="noopener"
+                 style="display:inline-flex; align-items:center; gap:8px; padding:12px 24px; border-radius:9999px; background:var(--color-accent); color:#fff; text-decoration:none; font-family:var(--font-display); font-weight:700; box-shadow:var(--shadow-md);">
+                ▶ Play it first, then come back
+              </a>
+            </p>
+            <p style="text-align:center; color:var(--color-text-muted); font-size:var(--text-sm); margin-top:calc(-1 * var(--space-4));">It only takes a minute to feel what we're about to take apart.</p>
+
+            <div class="callout callout-info animate-in">
+              <div class="callout-icon">🌊</div>
+              <div class="callout-content">
+                <strong class="callout-title">Why start with the button?</strong>
+                <p>The fastest way to understand any program is to pick one thing you already do — here, pressing DIVE — and follow it inward. You already know what the button feels like. Now you will see the machinery behind it.</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="screen animate-in">
+            <h2 class="screen-heading">The curtain was already up</h2>
+            <p>Think of a theatre. When the show "starts," the stage was already built, the lights already warm, the actors already in position. Pressing DIVE does not <em>build</em> the world — it just drops you into water that was already there, drifting.</p>
+
+            <div class="callout callout-accent animate-in">
+              <div class="callout-icon">💡</div>
+              <div class="callout-content">
+                <strong class="callout-title">Aha: the title screen is the game, paused</strong>
+                <p>Behind the DEEPLIGHT title, the ocean is already rendering every frame — the same plankton, the same fog. DIVE doesn't turn the world on. It flips a single switch from "watching" to "playing."</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="screen animate-in">
+            <h2 class="screen-heading">Follow the click</h2>
+            <p>When you press DIVE, a short chain of instructions fires. Step through it:</p>
+
+            <div class="flow-animation animate-in" data-steps='[
+              {"highlight":"flow-actor-1","label":"You press the DIVE button on the title screen."},
+              {"highlight":"flow-actor-2","label":"The button calls one method on the game: begin().","packet":true,"from":"actor-1","to":"actor-2"},
+              {"highlight":"flow-actor-2","label":"begin() wakes the sound and resets the score and depth back to zero."},
+              {"highlight":"flow-actor-3","label":"It tells the player and the ocean to reset to their starting positions.","packet":true,"from":"actor-2","to":"actor-3"},
+              {"highlight":"flow-actor-3","label":"The game state flips to playing — and now every frame moves the world forward."}
+            ]'>
+              <div class="flow-actors">
+                <div class="flow-actor" id="flow-actor-1">
+                  <div class="flow-actor-icon" style="background: var(--color-actor-4)">👆</div>
+                  <span>You</span>
+                </div>
+                <div class="flow-actor" id="flow-actor-2">
+                  <div class="flow-actor-icon" style="background: var(--color-actor-1)">🎬</div>
+                  <span>Game</span>
+                </div>
+                <div class="flow-actor" id="flow-actor-3">
+                  <div class="flow-actor-icon" style="background: var(--color-actor-2)">🌊</div>
+                  <span>The Scene</span>
+                </div>
+              </div>
+              <div class="flow-packet" id="flow-packet"></div>
+              <div class="flow-step-label" id="flow-label">Click "Next Step" to begin</div>
+              <div class="flow-controls">
+                <button class="btn flow-next-btn">Next Step</button>
+                <button class="btn flow-reset-btn">Restart</button>
+                <span class="flow-progress"></span>
+              </div>
+            </div>
+          </section>
+
+          <section class="screen animate-in">
+            <h2 class="screen-heading">The exact code that runs</h2>
+            <p>That whole chain is one short <span class="term" data-definition="A method is a named action that belongs to an object — a verb the object knows how to do. Here, the game object knows how to begin(). You call it by writing the name followed by parentheses: begin().">method</span> called <code>begin()</code>. Here is the real code, line for line:</p>
+
+            <div class="translation-block animate-in">
+              <div class="translation-code">
+                <span class="translation-label">CODE</span>
+                <pre><code><span class="code-line"><span class="code-function">begin</span>() {</span>
+<span class="code-line">  <span class="code-keyword">this</span>.audio.<span class="code-function">start</span>();</span>
+<span class="code-line">  <span class="code-keyword">this</span>.score = <span class="code-number">0</span>;</span>
+<span class="code-line">  <span class="code-keyword">this</span>.depth = <span class="code-number">0</span>;</span>
+<span class="code-line">  <span class="code-keyword">this</span>.player.<span class="code-function">reset</span>();</span>
+<span class="code-line">  <span class="code-keyword">this</span>.field.<span class="code-function">reset</span>(<span class="code-keyword">this</span>.player.position, <span class="code-keyword">this</span>.player.forward);</span>
+<span class="code-line">  <span class="code-keyword">this</span>.<span class="code-function">_placeCameraBehind</span>(<span class="code-keyword">true</span>);</span>
+<span class="code-line">  <span class="code-keyword">this</span>.audio.<span class="code-function">revive</span>();</span>
+<span class="code-line">  <span class="code-keyword">this</span>.hud.<span class="code-function">showGame</span>();</span>
+<span class="code-line">  <span class="code-keyword">this</span>.state = <span class="code-string">'playing'</span>;</span>
+<span class="code-line">}</span></code></pre>
+              </div>
+              <div class="translation-english">
+                <span class="translation-label">PLAIN ENGLISH</span>
+                <div class="translation-lines">
+                  <p class="tl">"To begin the game, do all of this:"</p>
+                  <p class="tl">Start the sound system (the ambient drone fades in).</p>
+                  <p class="tl">Set the score back to zero.</p>
+                  <p class="tl">Set the depth back to zero.</p>
+                  <p class="tl">Reset the player — full light, back to the start.</p>
+                  <p class="tl">Reset the ocean of plankton around the player's position.</p>
+                  <p class="tl">Snap the camera into place behind the creature.</p>
+                  <p class="tl">Bring the music bed back up to full.</p>
+                  <p class="tl">Show the in-game score and depth display.</p>
+                  <p class="tl">Flip the switch: the game is now "playing."</p>
+                  <p class="tl">(End of the instructions.)</p>
+                </div>
+              </div>
+            </div>
+
+            <p>Notice the last line. Everything above it just <em>prepares</em>. The final line — setting the <span class="term" data-definition="A state is a label that says which mode a program is currently in, like a thermostat being in 'heating' or 'cooling' mode. DEEPLIGHT has three: 'start', 'playing', and 'dead'. The code behaves differently depending on which one it is in.">state</span> to "playing" — is the actual flip from menu to game.</p>
+          </section>
+
+          <section class="screen animate-in">
+            <h2 class="screen-heading">Check your understanding</h2>
+            <div class="quiz-container" id="quiz-module1">
+              <div class="quiz-question-block"
+                   data-correct="opt-b"
+                   data-explanation-right="The world is always rendering; begin() mostly resets values and flips the state to 'playing'. If you wanted a 3-second countdown, this is exactly where you would add it — the one place that runs once, at the moment of starting."
+                   data-explanation-wrong="Remember the theatre: the stage is already lit before the show starts. The world renders even on the title screen. begin() is the moment-of-starting method — the natural home for anything that should happen once, right as the dive begins.">
+                <h3 class="quiz-question">You want to add a "Ready… Set… Dive!" countdown that plays once, right when the player starts. Where would you tell an AI to put it?</h3>
+                <div class="quiz-options">
+                  <button class="quiz-option" data-value="opt-a" onclick="selectOption(this)">
+                    <div class="quiz-option-radio"></div>
+                    <span>Inside the part that runs 60 times every second</span>
+                  </button>
+                  <button class="quiz-option" data-value="opt-b" onclick="selectOption(this)">
+                    <div class="quiz-option-radio"></div>
+                    <span>Inside <code>begin()</code> — the method that runs once, when the dive starts</span>
+                  </button>
+                  <button class="quiz-option" data-value="opt-c" onclick="selectOption(this)">
+                    <div class="quiz-option-radio"></div>
+                    <span>Inside the code that draws the plankton</span>
+                  </button>
+                </div>
+                <div class="quiz-feedback"></div>
+              </div>
+
+              <button class="quiz-check-btn" onclick="checkQuiz('quiz-module1')">Check Answer</button>
+              <button class="quiz-reset-btn" onclick="resetQuiz('quiz-module1')">Try Again</button>
+            </div>
+          </section>
+
+        </div>
+      </div>
+    </section>

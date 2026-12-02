@@ -1,0 +1,170 @@
+    <section class="module" id="module-4" style="background: var(--color-bg)">
+      <div class="module-content">
+        <header class="module-header animate-in">
+          <span class="module-number">04</span>
+          <h1 class="module-title">The Outside World</h1>
+          <p class="module-subtitle">DEEPLIGHT leans on powerful tools it doesn't own — and one of them makes the magic glow.</p>
+        </header>
+
+        <div class="module-body">
+
+          <section class="screen animate-in">
+            <h2 class="screen-heading">The game doesn't do it all alone</h2>
+            <p>DEEPLIGHT's six files are small because they stand on the shoulders of tools that already exist. Knowing what's "outside" the code helps you judge what's free, what's fast, and what could break.</p>
+
+            <div class="pattern-cards stagger-children">
+              <div class="pattern-card animate-in" style="border-top: 3px solid var(--color-actor-2)">
+                <div class="pattern-icon" style="background: var(--color-actor-2)">🌐</div>
+                <h4 class="pattern-title">The Browser</h4>
+                <p class="pattern-desc">The stage. Chrome or Safari gives the game a window, a clock for frames, and access to everything below.</p>
+              </div>
+              <div class="pattern-card animate-in" style="border-top: 3px solid var(--color-actor-1)">
+                <div class="pattern-icon" style="background: var(--color-actor-1)">🎛️</div>
+                <h4 class="pattern-title">The GPU</h4>
+                <p class="pattern-desc">A special chip in your device built to draw millions of <span class="term" data-definition="A pixel is one tiny dot of color on your screen. A full screen is millions of them. The GPU's whole job is setting all of them, many times per second.">pixels</span> at once. It's why thousands of glowing plankton don't slow the game down.</p>
+              </div>
+              <div class="pattern-card animate-in" style="border-top: 3px solid var(--color-actor-3)">
+                <div class="pattern-icon" style="background: var(--color-actor-3)">📦</div>
+                <h4 class="pattern-title">Three.js</h4>
+                <p class="pattern-desc">A <span class="term" data-definition="A library is a bundle of pre-written code you borrow so you don't have to build common things yourself. Three.js is a library for 3D graphics. Saying 'use a library for this' to an AI usually means faster, more reliable code.">library</span> that talks to the GPU for you. You say "a glowing sphere here"; it writes the GPU's difficult language.</p>
+              </div>
+              <div class="pattern-card animate-in" style="border-top: 3px solid var(--color-actor-4)">
+                <div class="pattern-icon" style="background: var(--color-actor-4)">🔊</div>
+                <h4 class="pattern-title">Web Audio</h4>
+                <p class="pattern-desc">A sound studio built into every browser. DEEPLIGHT uses it to synthesize all audio live, with zero sound files.</p>
+              </div>
+            </div>
+
+            <div class="callout callout-info animate-in">
+              <div class="callout-icon">💸</div>
+              <div class="callout-content">
+                <strong class="callout-title">Why this matters for your wallet</strong>
+                <p>Because all of this runs on the <em>player's</em> device, DEEPLIGHT needs no server doing the heavy lifting. That's why it can be hosted for essentially free — there's nothing to run except a couple of files sitting on the internet.</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="screen animate-in">
+            <h2 class="screen-heading">The darkroom: how the glow is made</h2>
+            <p>The signature look of DEEPLIGHT — that soft bleed of light around every bright thing — isn't drawn directly. It's added <em>afterward</em>, like developing a photo in a darkroom: the raw image passes through a series of baths, and each one changes it.</p>
+            <p>Engineers call this <span class="term" data-definition="Post-processing means taking the finished rendered image and running it through extra effects before showing it — like Instagram filters for a 3D scene. Bloom, blur, and color grading are all post-processing. You might tell an AI 'add a bloom post-processing pass for the glow.'">post-processing</span>, and each bath is called a <span class="term" data-definition="A pass is one step in the post-processing chain — one bath in the darkroom. The image flows through the passes in order: render, then bloom, then output to the screen.">pass</span>. DEEPLIGHT uses three:</p>
+
+            <div class="step-cards stagger-children">
+              <div class="step-card animate-in">
+                <div class="step-num">1</div>
+                <div class="step-body">
+                  <strong>Render Pass — take the photo</strong>
+                  <p>Draw the raw 3D scene: jellyfish, plankton, fog. At this point it's crisp but flat — no glow yet.</p>
+                </div>
+              </div>
+              <div class="step-card animate-in">
+                <div class="step-num">2</div>
+                <div class="step-body">
+                  <strong>Bloom Pass — make light bleed</strong>
+                  <p>Find every bright spot, blur it outward, and add it back. This is the bath that turns a plain dot into a glowing orb.</p>
+                </div>
+              </div>
+              <div class="step-card animate-in">
+                <div class="step-num">3</div>
+                <div class="step-body">
+                  <strong>Output Pass — final print</strong>
+                  <p>Balance the colors and brightness, then send the finished image to your screen.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="screen animate-in">
+            <h2 class="screen-heading">The darkroom, in code</h2>
+            <p>Those three baths are set up in just a few lines. The <code>composer</code> is the darkroom; each <code>addPass</code> drops in another bath:</p>
+
+            <div class="translation-block animate-in">
+              <div class="translation-code">
+                <span class="translation-label">CODE</span>
+                <pre><code><span class="code-line"><span class="code-keyword">this</span>.composer = <span class="code-keyword">new</span> <span class="code-function">EffectComposer</span>(<span class="code-keyword">this</span>.renderer);</span>
+<span class="code-line"><span class="code-keyword">this</span>.composer.<span class="code-function">addPass</span>(<span class="code-keyword">new</span> <span class="code-function">RenderPass</span>(<span class="code-keyword">this</span>.scene, <span class="code-keyword">this</span>.camera));</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-keyword">this</span>.bloom = <span class="code-keyword">new</span> <span class="code-function">UnrealBloomPass</span>(</span>
+<span class="code-line">  <span class="code-keyword">new</span> THREE.<span class="code-function">Vector2</span>(window.innerWidth, window.innerHeight),</span>
+<span class="code-line">  <span class="code-number">0.75</span>, <span class="code-number">0.65</span>, <span class="code-number">0.28</span></span>
+<span class="code-line">);</span>
+<span class="code-line"><span class="code-keyword">this</span>.composer.<span class="code-function">addPass</span>(<span class="code-keyword">this</span>.bloom);</span>
+<span class="code-line"><span class="code-keyword">this</span>.composer.<span class="code-function">addPass</span>(<span class="code-keyword">new</span> <span class="code-function">OutputPass</span>());</span></code></pre>
+              </div>
+              <div class="translation-english">
+                <span class="translation-label">PLAIN ENGLISH</span>
+                <div class="translation-lines">
+                  <p class="tl">Build the darkroom (the "composer").</p>
+                  <p class="tl">Bath 1: draw the raw scene from the camera's point of view.</p>
+                  <p class="tl">&nbsp;</p>
+                  <p class="tl">Set up the glow bath, sized to the screen...</p>
+                  <p class="tl">&nbsp;</p>
+                  <p class="tl">...with three dials: how strong, how wide, and how bright a spot must be before it glows.</p>
+                  <p class="tl">&nbsp;</p>
+                  <p class="tl">Bath 2: add the glow bath.</p>
+                  <p class="tl">Bath 3: add the final color-and-brightness bath, which prints to screen.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="screen animate-in">
+            <h2 class="screen-heading">The most beautiful line in the game</h2>
+            <p>Here's the trick that ties the look to the feeling. Every frame, the glow's strength is set from one thing: how much light the player has left.</p>
+
+            <div class="translation-block animate-in">
+              <div class="translation-code">
+                <span class="translation-label">CODE</span>
+                <pre><code><span class="code-line"><span class="code-keyword">this</span>.bloom.strength = <span class="code-number">0.5</span> + light01 * <span class="code-number">0.7</span>;</span></code></pre>
+              </div>
+              <div class="translation-english">
+                <span class="translation-label">PLAIN ENGLISH</span>
+                <div class="translation-lines">
+                  <p class="tl">Set the glow strength based on the player's remaining light (a value from 0 to 1).</p>
+                  <p class="tl">Full light = a bright, blooming world. Fading light = a dimmer, lonelier one.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="callout callout-accent animate-in">
+              <div class="callout-icon">💡</div>
+              <div class="callout-content">
+                <strong class="callout-title">Aha: the mechanic and the mood are the same number</strong>
+                <p>The game never flashes "you're dying." It doesn't have to. As your light drains, the whole world literally dims around you. One value drives both the rule and the feeling — that's elegant design you can ask an AI to imitate: "tie the visual intensity to the player's health."</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="screen animate-in">
+            <h2 class="screen-heading">Decide like an engineer</h2>
+            <div class="quiz-container" id="quiz-module4">
+              <div class="quiz-question-block"
+                   data-correct="opt-c"
+                   data-explanation-right="Right. Bloom is the bath that makes bright things glow. If the scene renders but looks flat and matte, the most likely culprit is a missing (or misconfigured) bloom pass. You'd tell the AI: 'the objects render but there's no glow — check the bloom post-processing pass.'"
+                   data-explanation-wrong="Think about what creates the glow specifically. Fog controls murkiness, not glow. The camera controls your viewpoint, not shine. The soft light-bleed around bright objects comes from one place: the bloom post-processing pass. If it's flat, that's what to check.">
+                <h3 class="quiz-question">You ask an AI to build a glowing-neon scene. It renders fine, but everything looks flat and matte — no glow at all. What do you tell it to check first?</h3>
+                <div class="quiz-options">
+                  <button class="quiz-option" data-value="opt-a" onclick="selectOption(this)">
+                    <div class="quiz-option-radio"></div>
+                    <span>The fog settings</span>
+                  </button>
+                  <button class="quiz-option" data-value="opt-b" onclick="selectOption(this)">
+                    <div class="quiz-option-radio"></div>
+                    <span>The camera position</span>
+                  </button>
+                  <button class="quiz-option" data-value="opt-c" onclick="selectOption(this)">
+                    <div class="quiz-option-radio"></div>
+                    <span>The bloom post-processing pass</span>
+                  </button>
+                </div>
+                <div class="quiz-feedback"></div>
+              </div>
+
+              <button class="quiz-check-btn" onclick="checkQuiz('quiz-module4')">Check Answer</button>
+              <button class="quiz-reset-btn" onclick="resetQuiz('quiz-module4')">Try Again</button>
+            </div>
+          </section>
+
+        </div>
+      </div>
+    </section>
