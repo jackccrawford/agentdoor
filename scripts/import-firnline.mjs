@@ -1,4 +1,4 @@
-// Import Firnline (mVara's first-person ski prototype, its own repository) into this site at
+// Import Firnline (mVara's first-person ski prototype; its source is in games/firnline) into this site at
 // /firnline/ WITHOUT touching its source tree. The game expects the domain root: its README says
 // "a project subpath requires changes to those paths as well as Vite's base setting". So: build it
 // with --base=/firnline/ into public/firnline/, then rewrite the few absolute "/assets/" strings its
@@ -8,7 +8,7 @@ import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
-const src = resolve(process.argv[2] || join(process.env.HOME, 'Dev/firnline'));
+const src = resolve(process.argv[2] || 'games/firnline');
 const out = resolve('public/firnline');
 if (!existsSync(join(src, 'package.json'))) throw new Error(`no Firnline at ${src}`);
 
