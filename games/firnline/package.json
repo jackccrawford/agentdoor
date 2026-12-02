@@ -1,0 +1,23 @@
+{
+  "name": "firnline",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 4190",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4191",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "three": "0.185.1"
+  },
+  "devDependencies": {
+    "@gltf-transform/core": "4.5.0",
+    "@gltf-transform/extensions": "4.5.0",
+    "@gltf-transform/functions": "4.5.0",
+    "meshoptimizer": "1.2.0",
+    "prettier": "3.9.6",
+    "vite": "8.2.2"
+  }
+}
