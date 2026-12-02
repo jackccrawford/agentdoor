@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How DEEPLIGHT Works</title>
+
+  <!-- Google Fonts: Bricolage Grotesque · DM Sans · JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400;1,9..40,500&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Accent: teal — oceanic, to suit a deep-sea game, while keeping the warm-paper chrome. -->
+  <style>
+    :root {
+      --color-accent:       #2A7B9B;
+      --color-accent-hover: #1F6280;
+      --color-accent-light: #E4F2F7;
+      --color-accent-muted: #5A9DB8;
+    }
+    /* "Play the game" call-to-action, in the header — the primary action, always visible. */
+    .nav-play {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 8px 18px; border-radius: 9999px;
+      background: var(--color-accent); color: #fff; text-decoration: none;
+      font-family: var(--font-display); font-weight: 700; font-size: 0.85rem;
+      letter-spacing: 0.02em; white-space: nowrap; flex-shrink: 0;
+      box-shadow: 0 2px 10px rgba(42, 123, 155, 0.35);
+      transition: transform 0.18s var(--ease-out), background 0.18s, box-shadow 0.18s;
+    }
+    .nav-play:hover {
+      background: var(--color-accent-hover); transform: translateY(-1px);
+      box-shadow: 0 4px 16px rgba(42, 123, 155, 0.45);
+    }
+    .nav-play .np-icon { font-size: 0.65rem; }
+    /* On phones, drop the title so the dots + Play button never crowd. */
+    @media (max-width: 600px) {
+      .nav-title { display: none; }
+      .nav-play { padding: 7px 15px; font-size: 0.8rem; }
+    }
+  </style>
+
+  <script src="main.js" defer></script>
+</head>
+<body>
+
+  <nav class="nav" id="nav">
+    <div class="progress-bar" id="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+    <div class="nav-inner">
+      <span class="nav-title">How DEEPLIGHT Works</span>
+      <div class="nav-dots" id="nav-dots" role="tablist">
+        <button class="nav-dot" data-target="module-1" data-tooltip="Press DIVE" role="tab" aria-label="Module 1: Press DIVE"></button>
+        <button class="nav-dot" data-target="module-2" data-tooltip="Meet the Actors" role="tab" aria-label="Module 2: Meet the Actors"></button>
+        <button class="nav-dot" data-target="module-3" data-tooltip="The Heartbeat" role="tab" aria-label="Module 3: The Heartbeat"></button>
+        <button class="nav-dot" data-target="module-4" data-tooltip="The Outside World" role="tab" aria-label="Module 4: The Outside World"></button>
+        <button class="nav-dot" data-target="module-5" data-tooltip="Clever Tricks & The Bug" role="tab" aria-label="Module 5: Clever Tricks and The Bug"></button>
+      </div>
+      <a class="nav-play" href="https://deeplight.netlify.app" target="_blank" rel="noopener"><span class="np-icon">▶</span> Play DEEPLIGHT</a>
+    </div>
+  </nav>
+
+  <main id="main">
+    <!-- modules/*.html content is assembled here by build.sh -->
+    <section class="module" id="module-1" style="background: var(--color-bg-warm)">
+      <div class="module-content">
+        <header class="module-header animate-in">
+          <span class="module-number">01</span>
+          <h1 class="module-title">Press DIVE</h1>
+          <p class="module-subtitle">You click one button and a whole world starts moving. Let's follow what happens.</p>
+        </header>
+
+        <div class="module-body">
+
+          <section class="screen animate-in">
+            <h2 class="screen-heading">First, what is this thing?</h2>
+            <p><strong>DEEPLIGHT</strong> is a game that runs entirely in your web browser — no app to install. You play a small glowing jellyfish sinking through dark water, eating cyan plankton to keep your own light from fading, while predators hunt you in the murk.</p>
+            <p>It is built with <span class="term" data-definition="A free code library that draws 3D graphics in a web browser. Instead of writing thousands of lines to talk to your graphics card directly, you tell Three.js 'put a glowing sphere here' and it handles the rest. When steering an AI, you would say 'use Three.js for the 3D rendering.'">Three.js</span> — a tool for drawing 3D scenes in a browser — and nothing else. No game engine, no downloads, no server doing the work. Everything happens on your own machine.</p>
+
+            <p style="text-align:center; margin: var(--space-8) 0;">
+              <a href="https://deeplight.netlify.app" target="_blank" rel="noopener"
+                 style="display:inline-flex; align-items:center; gap:8px; padding:12px 24px; border-radius:9999px; background:var(--color-accent); color:#fff; text-decoration:none; font-family:var(--font-display); font-weight:700; box-shadow:var(--shadow-md);">
+                ▶ Play it first, then come back
+              </a>
+            </p>
+            <p style="text-align:center; color:var(--color-text-muted); font-size:var(--text-sm); margin-top:calc(-1 * var(--space-4));">It only takes a minute to feel what we're about to take apart.</p>
+
+            <div class="callout callout-info animate-in">
+              <div class="callout-icon">🌊</div>
+              <div class="callout-content">
+                <strong class="callout-title">Why start with the button?</strong>
+                <p>The fastest way to understand any program is to pick one thing you already do — here, pressing DIVE — and follow it inward. You already know what the button feels like. Now you will see the machinery behind it.</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="screen animate-in">
+            <h2 class="screen-heading">The curtain was already up</h2>
+            <p>Think of a theatre. When the show "starts," the stage was already built, the lights already warm, the actors already in position. Pressing DIVE does not <em>build</em> the world — it just drops you into water that was already there, drifting.</p>
+
+            <div class="callout callout-accent animate-in">
+              <div class="callout-icon">💡</div>
+              <div class="callout-content">
+                <strong class="callout-title">Aha: the title screen is the game, paused</strong>
+                <p>Behind the DEEPLIGHT title, the ocean is already rendering every frame — the same plankton, the same fog. DIVE doesn't turn the world on. It flips a single switch from "watching" to "playing."</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="screen animate-in">
+            <h2 class="screen-heading">Follow the click</h2>
+            <p>When you press DIVE, a short chain of instructions fires. Step through it:</p>
+
+            <div class="flow-animation animate-in" data-steps='[
+              {"highlight":"flow-actor-1","label":"You press the DIVE button on the title screen."},
+              {"highlight":"flow-actor-2","label":"The button calls one method on the game: begin().","packet":true,"from":"actor-1","to":"actor-2"},
+              {"highlight":"flow-actor-2","label":"begin() wakes the sound and resets the score and depth back to zero."},
+              {"highlight":"flow-actor-3","label":"It tells the player and the ocean to reset to their starting positions.","packet":true,"from":"actor-2","to":"actor-3"},
+              {"highlight":"flow-actor-3","label":"The game state flips to playing — and now every frame moves the world forward."}
+            ]'>
+              <div class="flow-actors">
+                <div class="flow-actor" id="flow-actor-1">
+                  <div class="flow-actor-icon" style="background: var(--color-actor-4)">👆</div>
+                  <span>You</span>
+                </div>
+                <div class="flow-actor" id="flow-actor-2">
+                  <div class="flow-actor-icon" style="background: var(--color-actor-1)">🎬</div>
+                  <span>Game</span>
+                </div>
+                <div class="flow-actor" id="flow-actor-3">
+                  <div class="flow-actor-icon" style="background: var(--color-actor-2)">🌊</div>
+                  <span>The Scene</span>
+                </div>
+              </div>
+              <div class="flow-packet" id="flow-packet"></div>
+              <div class="flow-step-label" id="flow-label">Click "Next Step" to begin</div>
+              <div class="flow-controls">
+                <button class="btn flow-next-btn">Next Step</button>
+                <button class="btn flow-reset-btn">Restart</button>
+                <span class="flow-progress"></span>
+              </div>
+            </div>
+          </section>
+
+          <section class="screen animate-in">
+            <h2 class="screen-heading">The exact code that runs</h2>
+            <p>That whole chain is one short <span class="term" data-definition="A method is a named action that belongs to an object — a verb the object knows how to do. Here, the game object knows how to begin(). You call it by writing the name followed by parentheses: begin().">method</span> called <code>begin()</code>. Here is the real code, line for line:</p>
+
+            <div class="translation-block animate-in">
+              <div class="translation-code">
+                <span class="translation-label">CODE</span>
+                <pre><code><span class="code-line"><span class="code-function">begin</span>() {</span>
+<span class="code-line">  <span class="code-keyword">this</span>.audio.<span class="code-function">start</span>();</span>
+<span class="code-line">  <span class="code-keyword">this</span>.score = <span class="code-number">0</span>;</span>
+<span class="code-line">  <span class="code-keyword">this</span>.depth = <span class="code-number">0</span>;</span>
+<span class="code-line">  <span class="code-keyword">this</span>.player.<span class="code-function">reset</span>();</span>
+<span class="code-line">  <span class="code-keyword">this</span>.field.<span class="code-function">reset</span>(<span class="code-keyword">this</span>.player.position, <span class="code-keyword">this</span>.player.forward);</span>
+<span class="code-line">  <span class="code-keyword">this</span>.<span class="code-function">_placeCameraBehind</span>(<span class="code-keyword">true</span>);</span>
+<span class="code-line">  <span class="code-keyword">this</span>.audio.<span class="code-function">revive</span>();</span>
+<span class="code-line">  <span class="code-keyword">this</span>.hud.<span class="code-function">showGame</span>();</span>
+<span class="code-line">  <span class="code-keyword">this</span>.state = <span class="code-string">'playing'</span>;</span>
+<span class="code-line">}</span></code></pre>
+              </div>
+              <div class="translation-english">
+                <span class="translation-label">PLAIN ENGLISH</span>
+                <div class="translation-lines">
+                  <p class="tl">"To begin the game, do all of this:"</p>
+                  <p class="tl">Start the sound system (the ambient drone fades in).</p>
+                  <p class="tl">Set the score back to zero.</p>
+                  <p class="tl">Set the depth back to zero.</p>
+                  <p class="tl">Reset the player — full light, back to the start.</p>
+                  <p class="tl">Reset the ocean of plankton around the player's position.</p>
+                  <p class="tl">Snap the camera into place behind the creature.</p>
+                  <p class="tl">Bring the music bed back up to full.</p>
+                  <p class="tl">Show the in-game score and depth display.</p>
+                  <p class="tl">Flip the switch: the game is now "playing."</p>
+                  <p class="tl">(End of the instructions.)</p>
+                </div>
+              </div>
+            </div>
+
+            <p>Notice the last line. Everything above it just <em>prepares</em>. The final line — setting the <span class="term" data-definition="A state is a label that says which mode a program is currently in, like a thermostat being in 'heating' or 'cooling' mode. DEEPLIGHT has three: 'start', 'playing', and 'dead'. The code behaves differently depending on which one it is in.">state</span> to "playing" — is the actual flip from menu to game.</p>
+          </section>
+
+          <section class="screen animate-in">
+            <h2 class="screen-heading">Check your understanding</h2>
+            <div class="quiz-container" id="quiz-module1">
+              <div class="quiz-question-block"
+                   data-correct="opt-b"
+                   data-explanation-right="The world is always rendering; begin() mostly resets values and flips the state to 'playing'. If you wanted a 3-second countdown, this is exactly where you would add it — the one place that runs once, at the moment of starting."
+                   data-explanation-wrong="Remember the theatre: the stage is already lit before the show starts. The world renders even on the title screen. begin() is the moment-of-starting method — the natural home for anything that should happen once, right as the dive begins.">
+                <h3 class="quiz-question">You want to add a "Ready… Set… Dive!" countdown that plays once, right when the player starts. Where would you tell an AI to put it?</h3>
+                <div class="quiz-options">
+                  <button class="quiz-option" data-value="opt-a" onclick="selectOption(this)">
+                    <div class="quiz-option-radio"></div>
+                    <span>Inside the part that runs 60 times every second</span>
+                  </button>
+                  <button class="quiz-option" data-value="opt-b" onclick="selectOption(this)">
+                    <div class="quiz-option-radio"></div>
+                    <span>Inside <code>begin()</code> — the method that runs once, when the dive starts</span>
+                  </button>
+                  <button class="quiz-option" data-value="opt-c" onclick="selectOption(this)">
+                    <div class="quiz-option-radio"></div>
+                    <span>Inside the code that draws the plankton</span>
+                  </button>
+                </div>
+                <div class="quiz-feedback"></div>
+              </div>
+
+              <button class="quiz-check-btn" onclick="checkQuiz('quiz-module1')">Check Answer</button>
+              <button class="quiz-reset-btn" onclick="resetQuiz('quiz-module1')">Try Again</button>
+            </div>
+          </section>
+
+        </div>
+      </div>
+    </section>
+    <section class="module" id="module-2" style="background: var(--color-bg)">
+      <div class="module-content">
+        <header class="module-header animate-in">
+          <span class="module-number">02</span>
+          <h1 class="module-title">Meet the Actors</h1>
+          <p class="module-subtitle">DEEPLIGHT is six small files, each with exactly one job. Here's the cast.</p>
+        </header>
+
+        <div class="module-body">
+
+          <section class="screen animate-in">
+            <h2 class="screen-heading">A film crew, not a one-person show</h2>
+            <p>A film set works because nobody does everything. The director doesn't operate the boom mic; the lighting tech doesn't write the script. DEEPLIGHT is built the same way — six files, each a specialist.</p>
+
+            <div class="icon-rows stagger-children">
+              <div class="icon-row animate-in">
+                <div class="icon-circle" style="background: var(--color-actor-1)">🎬</div>
+                <div>
+                  <strong>main.js — the Director</strong>
+                  <p>Runs the show. Calls everyone else in the right order, every frame. Draws nothing itself.</p>
+                </div>
+              </div>
+              <div class="icon-row animate-in">
+                <div class="icon-circle" style="background: var(--color-actor-2)">🌊</div>
+                <div>
+                  <strong>world.js — Set &amp; Lighting</strong>
+                  <p>Owns the 3D scene, the fog, the camera, and the signature glow. If it's on screen, World drew it.</p>
+                </div>
+              </div>
+              <div class="icon-row animate-in">
+                <div class="icon-circle" style="background: var(--color-actor-3)">🪼</div>
+                <div>
+                  <strong>player.js — the Lead Actor</strong>
+                  <p>The jellyfish. Turns your mouse into swimming, carries the light, trails bubbles.</p>
+                </div>
+              </div>
+              <div class="icon-row animate-in">
+                <div class="icon-circle" style="background: var(--color-actor-5)">🌿</div>
+                <div>
+                  <strong>field.js — the Living Ocean</strong>
+                  <p>Every plankton and predator. Also decides, each frame, whether you ate or got bitten.</p>
+                </div>
+              </div>
+              <div class="icon-row animate-in">
+                <div class="icon-circle" style="background: var(--color-actor-4)">🔊</div>
+                <div>
+                  <strong>audio.js — Sound Design</strong>
+                  <p>Every sound, invented from scratch — no audio files. The drone, the blips, the thuds.</p>
+                </div>
+              </div>
+              <div class="icon-row animate-in">
+                <div class="icon-circle" style="background: var(--color-info)">📊</div>
+                <div>
+                  <strong>hud.js — the On-Screen Text</strong>
+                  <p>The score and depth at the corners of the screen. Just the words on the glass.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="screen animate-in">
+            <h2 class="screen-heading">Why split it up at all?</h2>
+            <div class="callout callout-accent animate-in">
+              <div class="callout-icon">💡</div>
+              <div class="callout-content">
+                <strong class="callout-title">Aha: "separation of concerns"</strong>
+                <p>Giving each file one job is the single most important habit in software. It means when the glow looks wrong, you know to open World — not hunt through one giant file. Engineers call this <span class="term" data-definition="Separation of concerns means each part of a program is responsible for one thing only. It makes code easier to change, because a fix lives in one obvious place instead of being tangled through everything. When directing an AI, you can say 'keep the audio logic separate from the rendering.'">separation of concerns</span>, and it's a phrase worth using out loud with an AI.</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="screen animate-in">
+            <h2 class="screen-heading">The Director hires the crew</h2>
+            <p>When the game first loads, <code>main.js</code> creates one of each crew member and hands them what they need. This is the entire setup:</p>
+
+            <div class="translation-block animate-in">
+              <div class="translation-code">
+                <span class="translation-label">CODE</span>
+                <pre><code><span class="code-line"><span class="code-keyword">this</span>.world = <span class="code-keyword">new</span> <span class="code-function">World</span>(document.<span class="code-function">getElementById</span>(<span class="code-string">'app'</span>));</span>
+<span class="code-line"><span class="code-keyword">this</span>.player = <span class="code-keyword">new</span> <span class="code-function">Player</span>(<span class="code-keyword">this</span>.world.scene);</span>
+<span class="code-line"><span class="code-keyword">this</span>.field = <span class="code-keyword">new</span> <span class="code-function">Field</span>(<span class="code-keyword">this</span>.world.scene);</span>
+<span class="code-line"><span class="code-keyword">this</span>.audio = <span class="code-keyword">new</span> <span class="code-function">Audio</span>();</span>
+<span class="code-line"><span class="code-keyword">this</span>.hud = <span class="code-keyword">new</span> <span class="code-function">HUD</span>();</span></code></pre>
+              </div>
+              <div class="translation-english">
+                <span class="translation-label">PLAIN ENGLISH</span>
+                <div class="translation-lines">
+                  <p class="tl">Build the World, and point it at the box on the page where the game should appear.</p>
+                  <p class="tl">Build the Player, and hand it the <span class="term" data-definition="The scene is the 3D world itself — an empty space you add objects, lights, and a camera to. Everything visible lives inside the scene. The Player and Field are given the same scene so they all draw into the same world.">scene</span> so it can add the jellyfish to the world.</p>
+                  <p class="tl">Build the Field, and hand it the same scene so plankton appear in the same water.</p>
+                  <p class="tl">Build the Audio. It needs nothing from anyone — it makes sound from nothing.</p>
+                  <p class="tl">Build the HUD — the score and depth text.</p>
+                </div>
+              </div>
+            </div>
+
+            <p>The word <code>new</code> means "make me one of these." After these five lines, the crew exists and the Director can start calling on them.</p>
+          </section>
+
+          <section class="screen animate-in">
+            <h2 class="screen-heading">Backstage, in their own words</h2>
+            <p>If the six files could talk before the show, here's how the introductions might go. Tap through it:</p>
+
+            <div class="chat-window" id="chat-actors">
+              <div class="chat-messages">
+                <div class="chat-message" data-msg="0" data-sender="game" style="display:none">
+                  <div class="chat-avatar" style="background: var(--color-actor-1)">🎬</div>
+                  <div class="chat-bubble">
+                    <span class="chat-sender" style="color: var(--color-actor-1)">Director (main.js)</span>
+                    <p>Places, everyone. I don't draw or sound anything myself — I just call each of you in the right order, about 60 times a second.</p>
+                  </div>
+                </div>
+                <div class="chat-message" data-msg="1" data-sender="world" style="display:none">
+                  <div class="chat-avatar" style="background: var(--color-actor-2)">🌊</div>
+                  <div class="chat-bubble">
+                    <span class="chat-sender" style="color: var(--color-actor-2)">World (world.js)</span>
+                    <p>I own the scene, the fog, the camera, and the glow. If you can see it, I painted it.</p>
+                  </div>
+                </div>
+                <div class="chat-message" data-msg="2" data-sender="player" style="display:none">
+                  <div class="chat-avatar" style="background: var(--color-actor-3)">🪼</div>
+                  <div class="chat-bubble">
+                    <span class="chat-sender" style="color: var(--color-actor-3)">Player (player.js)</span>
+                    <p>I'm the jellyfish. I turn the mouse into swimming, and I carry the light that lets everyone see the predators coming.</p>
+                  </div>
+                </div>
+                <div class="chat-message" data-msg="3" data-sender="field" style="display:none">
+                  <div class="chat-avatar" style="background: var(--color-actor-5)">🌿</div>
+                  <div class="chat-bubble">
+                    <span class="chat-sender" style="color: var(--color-actor-5)">Field (field.js)</span>
+                    <p>I'm all the life in the water — plankton and predators. Every frame I also check: did the jellyfish eat something, or get bitten?</p>
+                  </div>
+                </div>
+                <div class="chat-message" data-msg="4" data-sender="audio" style="display:none">
+                  <div class="chat-avatar" style="background: var(--color-actor-4)">🔊</div>
+                  <div class="chat-bubble">
+                    <span class="chat-sender" style="color: var(--color-actor-4)">Audio (audio.js)</span>
+                    <p>No sound files anywhere. I invent the drone, the blips and the thuds live, while you play.</p>
+                  </div>
+                </div>
+                <div class="chat-message" data-msg="5" data-sender="hud" style="display:none">
+                  <div class="chat-avatar" style="background: var(--color-info)">📊</div>
+                  <div class="chat-bubble">
+                    <span class="chat-sender" style="color: var(--color-info)">HUD (hud.js)</span>
+                    <p>I'm the simplest one. Score in the top-left, depth in the top-right. Just the words on the glass.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="chat-typing" style="display:none">
+                <div class="chat-avatar" id="chat-actors-typing-avatar">?</div>
+                <div class="chat-typing-dots">
+                  <span class="typing-dot"></span>
+                  <span class="typing-dot"></span>
+                  <span class="typing-dot"></span>
+                </div>
+              </div>
+
+              <div class="chat-controls">
+                <button class="btn chat-next-btn">Next Message</button>
+                <button class="btn chat-all-btn">Play All</button>
+                <button class="btn chat-reset-btn">Replay</button>
+                <span class="chat-progress"></span>
+              </div>
+            </div>
+          </section>
+
+          <section class="screen animate-in">
+            <h2 class="screen-heading">Check your understanding</h2>
+            <div class="quiz-container" id="quiz-module2">
+              <div class="quiz-question-block"
+                   data-correct="opt-c"
+                   data-explanation-right="Predators live in the Field — it owns every creature and how it moves. Knowing this means you can tell an AI 'in field.js, make the predators faster' instead of vaguely asking it to 'make the game harder.'"
+                   data-explanation-wrong="Think about whose job predators are. World only handles the scene, fog, camera, and glow. Player is just the jellyfish. The predators — and how fast they chase — live with all the other ocean life, in the Field.">
+                <h3 class="quiz-question">The predators feel too slow and you want them to chase harder. Which file do you tell the AI to open?</h3>
+                <div class="quiz-options">
+                  <button class="quiz-option" data-value="opt-a" onclick="selectOption(this)">
+                    <div class="quiz-option-radio"></div>
+                    <span><code>world.js</code> — it handles the scene and camera</span>
+                  </button>
+                  <button class="quiz-option" data-value="opt-b" onclick="selectOption(this)">
+                    <div class="quiz-option-radio"></div>
+                    <span><code>player.js</code> — it controls movement</span>
+                  </button>
+                  <button class="quiz-option" data-value="opt-c" onclick="selectOption(this)">
+                    <div class="quiz-option-radio"></div>
+                    <span><code>field.js</code> — it owns the predators and how they move</span>
+                  </button>
+                </div>
+                <div class="quiz-feedback"></div>
+              </div>
+
+              <button class="quiz-check-btn" onclick="checkQuiz('quiz-module2')">Check Answer</button>
+              <button class="quiz-reset-btn" onclick="resetQuiz('quiz-module2')">Try Again</button>
+            </div>
+          </section>
+
+        </div>
+      </div>
+    </section>
+    <section class="module" id="module-3" style="background: var(--color-bg-warm)">
+      <div class="module-content">
+        <header class="module-header animate-in">
+          <span class="module-number">03</span>
+          <h1 class="module-title">The Heartbeat</h1>
+          <p class="module-subtitle">A game is a flipbook drawn 60 times a second. Here's what happens on every page.</p>
+        </header>
+
+        <div class="module-body">
+
+          <section class="screen animate-in">
+            <h2 class="screen-heading">A flipbook, flipping fast</h2>
+            <p>Animation is an illusion. A flipbook is just still drawings; flip them fast enough and the eye sees motion. A game is the same — except it draws each new page <em>live</em>, roughly 60 times every second.</p>
+            <p>In DEEPLIGHT, one function does this forever. It draws a page, then asks the browser to call it again for the next page. That repeating function is the <span class="term" data-definition="The game loop is a function that runs over and over, once per frame, for as long as the game is open. Each pass moves everything a tiny bit and redraws the screen. Almost every game ever made has one at its core.">game loop</span>.</p>
+
+            <div class="callout callout-info animate-in">
+              <div class="callout-icon">🎞️</div>
+              <div class="callout-content">
+                <strong class="callout-title">One page = one "frame"</strong>
+                <p>Engineers call each page a <span class="term" data-definition="A frame is one drawn image of the game — one page of the flipbook. '60 frames per second' means the screen is redrawn 60 times every second. Higher is smoother.">frame</span>. When someone says a game "runs at 60 FPS," they mean it draws 60 frames per second.</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="screen animate-in">
+            <h2 class="screen-heading">The problem of uneven pages</h2>
+            <p>Not every page takes the same time to draw. A slow computer might draw 30 pages a second; a fast one, 120. If you moved the jellyfish "one step per page," it would swim twice as fast on the fast machine. Unfair.</p>
+            <p>The fix is a small number called <span class="term" data-definition="Delta time (often written 'dt') is how many seconds passed since the last frame. Multiplying movement by dt means things move by real time, not by frame count — so the game runs at the same speed on a slow or fast computer.">delta time</span> — "how much real time passed since the last page." Every movement is multiplied by it, so motion is measured in <em>seconds</em>, not pages.</p>
+
+            <div class="translation-block animate-in">
+              <div class="translation-code">
+                <span class="translation-label">CODE</span>
+                <pre><code><span class="code-line"><span class="code-keyword">const</span> dt = Math.<span class="code-function">min</span>(<span class="code-keyword">this</span>.clock.<span class="code-function">getDelta</span>(), <span class="code-number">0.05</span>);</span></code></pre>
+              </div>
+              <div class="translation-english">
+                <span class="translation-label">PLAIN ENGLISH</span>
+                <div class="translation-lines">
+                  <p class="tl">Ask "how long since the last frame?" — but never let it report more than 0.05 seconds.</p>
+                  <p class="tl">(That cap stops the game from "teleporting" if the browser freezes for a moment, e.g. when you switch tabs.)</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="screen animate-in">
+            <h2 class="screen-heading">One frame, start to finish</h2>
+            <p>Every single frame, the Director calls the crew in the same order and reacts to what comes back. Step through one heartbeat:</p>
+
+            <div class="flow-animation animate-in" data-steps='[
+              {"highlight":"flow-actor-1","label":"A new frame begins. The Director wakes up and checks the clock for delta time."},
+              {"highlight":"flow-actor-2","label":"Move the player: read the mouse, swim forward, drain a little light.","packet":true,"from":"actor-1","to":"actor-2"},
+              {"highlight":"flow-actor-3","label":"Update the ocean: drift the plankton, move predators, check every collision.","packet":true,"from":"actor-1","to":"actor-3"},
+              {"highlight":"flow-actor-1","label":"The Field reports back: you ate 2 plankton, and you were not bitten.","packet":true,"from":"actor-3","to":"actor-1"},
+              {"highlight":"flow-actor-1","label":"The Director reacts: add to the score, refill the light, play the blip."},
+              {"highlight":"flow-actor-4","label":"Tell World to redraw the whole scene with everything in its new position.","packet":true,"from":"actor-1","to":"actor-4"},
+              {"highlight":"flow-actor-5","label":"Update the score and depth text. Then wait for the next frame and do it all again.","packet":true,"from":"actor-1","to":"actor-5"}
+            ]'>
+              <div class="flow-actors">
+                <div class="flow-actor" id="flow-actor-1">
+                  <div class="flow-actor-icon" style="background: var(--color-actor-1)">🎬</div>
+                  <span>Director</span>
+                </div>
+                <div class="flow-actor" id="flow-actor-2">
+                  <div class="flow-actor-icon" style="background: var(--color-actor-3)">🪼</div>
+                  <span>Player</span>
+                </div>
+                <div class="flow-actor" id="flow-actor-3">
+                  <div class="flow-actor-icon" style="background: var(--color-actor-5)">🌿</div>
+                  <span>Field</span>
+                </div>
+                <div class="flow-actor" id="flow-actor-4">
+                  <div class="flow-actor-icon" style="background: var(--color-actor-2)">🌊</div>
+                  <span>World</span>
+                </div>
+                <div class="flow-actor" id="flow-actor-5">
+                  <div class="flow-actor-icon" style="background: var(--color-info)">📊</div>
+                  <span>HUD</span>
+                </div>
+              </div>
+              <div class="flow-packet" id="flow-packet"></div>
+              <div class="flow-step-label" id="flow-label">Click "Next Step" to begin</div>
+              <div class="flow-controls">
+                <button class="btn flow-next-btn">Next Step</button>
+                <button class="btn flow-reset-btn">Restart</button>
+                <span class="flow-progress"></span>
+              </div>
+            </div>
+          </section>
+
+          <section class="screen animate-in">
+            <h2 class="screen-heading">How the crew "talks": reports, not shouting</h2>
+            <p>Notice step 4 above. The Field doesn't reach into the score and change it. It just <em>reports</em> what happened, and the Director decides what to do. Here is that exact handoff:</p>
+
+            <div class="translation-block animate-in">
+              <div class="translation-code">
+                <span class="translation-label">CODE</span>
+                <pre><code><span class="code-line"><span class="code-keyword">const</span> ev = <span class="code-keyword">this</span>.field.<span class="code-function">update</span>(dt, t, <span class="code-keyword">this</span>.player, <span class="code-keyword">this</span>.player.forward, depth01);</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-keyword">if</span> (ev.collected &gt; <span class="code-number">0</span>) {</span>
+<span class="code-line">  <span class="code-keyword">const</span> value = Math.<span class="code-function">round</span>(<span class="code-number">10</span> * (<span class="code-number">1</span> + depth01 * <span class="code-number">4</span>)) * ev.collected;</span>
+<span class="code-line">  <span class="code-keyword">this</span>.score += value;</span>
+<span class="code-line">  <span class="code-keyword">this</span>.player.<span class="code-function">feed</span>(FEED_GAIN * ev.collected);</span>
+<span class="code-line">}</span>
+<span class="code-line"><span class="code-keyword">if</span> (ev.hit) {</span>
+<span class="code-line">  <span class="code-keyword">this</span>.player.<span class="code-function">damage</span>(HIT_LOSS);</span>
+<span class="code-line">}</span></code></pre>
+              </div>
+              <div class="translation-english">
+                <span class="translation-label">PLAIN ENGLISH</span>
+                <div class="translation-lines">
+                  <p class="tl">Ask the Field to update, and catch its report in a variable called <code>ev</code> (for "events").</p>
+                  <p class="tl">&nbsp;</p>
+                  <p class="tl">If the report says you collected at least one plankton...</p>
+                  <p class="tl">...work out how much it's worth (more, the deeper you are)...</p>
+                  <p class="tl">...add that to the score...</p>
+                  <p class="tl">...and refill the player's light a little.</p>
+                  <p class="tl">&nbsp;</p>
+                  <p class="tl">If the report says you got hit by a predator...</p>
+                  <p class="tl">...drain a chunk of the player's light.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="callout callout-accent animate-in">
+              <div class="callout-icon">💡</div>
+              <div class="callout-content">
+                <strong class="callout-title">Aha: this is "who's allowed to change what"</strong>
+                <p>The Field detects; the Director decides. Keeping the "noticing" separate from the "reacting" is why you can change the scoring rule in one place without touching how collisions are detected. This pattern shows up everywhere in software.</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="screen animate-in">
+            <h2 class="screen-heading">Debug like an engineer</h2>
+            <div class="quiz-container" id="quiz-module3">
+              <div class="quiz-question-block"
+                   data-correct="opt-b"
+                   data-explanation-right="Exactly. The sound and the score are triggered in the same place — the 'if you collected something' block in the loop. If the blip plays, collisions are working, so the bug is in how the Director reacts to the report, right where the score is added. You would point the AI straight there."
+                   data-explanation-wrong="Trace what you know: the blip plays, so the Field IS detecting the catch and reporting it. That rules out the collision code. The score and the blip are triggered together — so the broken step is where the Director reacts to the report and updates the score, in the loop.">
+                <h3 class="quiz-question">A player reports: "eating plankton plays the blip sound, but my score never goes up." Based on how the crew talks, where do you look first?</h3>
+                <div class="quiz-options">
+                  <button class="quiz-option" data-value="opt-a" onclick="selectOption(this)">
+                    <div class="quiz-option-radio"></div>
+                    <span>The collision detection in the Field — it must not be noticing the catch</span>
+                  </button>
+                  <button class="quiz-option" data-value="opt-b" onclick="selectOption(this)">
+                    <div class="quiz-option-radio"></div>
+                    <span>The Director's reaction to the report — the line that adds to the score</span>
+                  </button>
+                  <button class="quiz-option" data-value="opt-c" onclick="selectOption(this)">
+                    <div class="quiz-option-radio"></div>
+                    <span>The HUD — the score text must be drawing wrong</span>
+                  </button>
+                </div>
+                <div class="quiz-feedback"></div>
+              </div>
+
+              <button class="quiz-check-btn" onclick="checkQuiz('quiz-module3')">Check Answer</button>
+              <button class="quiz-reset-btn" onclick="resetQuiz('quiz-module3')">Try Again</button>
+            </div>
+          </section>
+
+        </div>
+      </div>
+    </section>
+    <section class="module" id="module-4" style="background: var(--color-bg)">
+      <div class="module-content">
+        <header class="module-header animate-in">
+          <span class="module-number">04</span>
+          <h1 class="module-title">The Outside World</h1>
+          <p class="module-subtitle">DEEPLIGHT leans on powerful tools it doesn't own — and one of them makes the magic glow.</p>
+        </header>
+
+        <div class="module-body">
+
+          <section class="screen animate-in">
+            <h2 class="screen-heading">The game doesn't do it all alone</h2>
+            <p>DEEPLIGHT's six files are small because they stand on the shoulders of tools that already exist. Knowing what's "outside" the code helps you judge what's free, what's fast, and what could break.</p>
+
+            <div class="pattern-cards stagger-children">
+              <div class="pattern-card animate-in" style="border-top: 3px solid var(--color-actor-2)">
+                <div class="pattern-icon" style="background: var(--color-actor-2)">🌐</div>
+                <h4 class="pattern-title">The Browser</h4>
+                <p class="pattern-desc">The stage. Chrome or Safari gives the game a window, a clock for frames, and access to everything below.</p>
+              </div>
+              <div class="pattern-card animate-in" style="border-top: 3px solid var(--color-actor-1)">
+                <div class="pattern-icon" style="background: var(--color-actor-1)">🎛️</div>
+                <h4 class="pattern-title">The GPU</h4>
+                <p class="pattern-desc">A special chip in your device built to draw millions of <span class="term" data-definition="A pixel is one tiny dot of color on your screen. A full screen is millions of them. The GPU's whole job is setting all of them, many times per second.">pixels</span> at once. It's why thousands of glowing plankton don't slow the game down.</p>
+              </div>
+              <div class="pattern-card animate-in" style="border-top: 3px solid var(--color-actor-3)">
+                <div class="pattern-icon" style="background: var(--color-actor-3)">📦</div>
+                <h4 class="pattern-title">Three.js</h4>
+                <p class="pattern-desc">A <span class="term" data-definition="A library is a bundle of pre-written code you borrow so you don't have to build common things yourself. Three.js is a library for 3D graphics. Saying 'use a library for this' to an AI usually means faster, more reliable code.">library</span> that talks to the GPU for you. You say "a glowing sphere here"; it writes the GPU's difficult language.</p>
+              </div>
+              <div class="pattern-card animate-in" style="border-top: 3px solid var(--color-actor-4)">
+                <div class="pattern-icon" style="background: var(--color-actor-4)">🔊</div>
+                <h4 class="pattern-title">Web Audio</h4>
+                <p class="pattern-desc">A sound studio built into every browser. DEEPLIGHT uses it to synthesize all audio live, with zero sound files.</p>
+              </div>
+            </div>
+
+            <div class="callout callout-info animate-in">
+              <div class="callout-icon">💸</div>
+              <div class="callout-content">
+                <strong class="callout-title">Why this matters for your wallet</strong>
+                <p>Because all of this runs on the <em>player's</em> device, DEEPLIGHT needs no server doing the heavy lifting. That's why it can be hosted for essentially free — there's nothing to run except a couple of files sitting on the internet.</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="screen animate-in">
+            <h2 class="screen-heading">The darkroom: how the glow is made</h2>
+            <p>The signature look of DEEPLIGHT — that soft bleed of light around every bright thing — isn't drawn directly. It's added <em>afterward</em>, like developing a photo in a darkroom: the raw image passes through a series of baths, and each one changes it.</p>
+            <p>Engineers call this <span class="term" data-definition="Post-processing means taking the finished rendered image and running it through extra effects before showing it — like Instagram filters for a 3D scene. Bloom, blur, and color grading are all post-processing. You might tell an AI 'add a bloom post-processing pass for the glow.'">post-processing</span>, and each bath is called a <span class="term" data-definition="A pass is one step in the post-processing chain — one bath in the darkroom. The image flows through the passes in order: render, then bloom, then output to the screen.">pass</span>. DEEPLIGHT uses three:</p>
+
+            <div class="step-cards stagger-children">
+              <div class="step-card animate-in">
+                <div class="step-num">1</div>
+                <div class="step-body">
+                  <strong>Render Pass — take the photo</strong>
+                  <p>Draw the raw 3D scene: jellyfish, plankton, fog. At this point it's crisp but flat — no glow yet.</p>
+                </div>
+              </div>
+              <div class="step-card animate-in">
+                <div class="step-num">2</div>
+                <div class="step-body">
+                  <strong>Bloom Pass — make light bleed</strong>
+                  <p>Find every bright spot, blur it outward, and add it back. This is the bath that turns a plain dot into a glowing orb.</p>
+                </div>
+              </div>
+              <div class="step-card animate-in">
+                <div class="step-num">3</div>
+                <div class="step-body">
+                  <strong>Output Pass — final print</strong>
+                  <p>Balance the colors and brightness, then send the finished image to your screen.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="screen animate-in">
+            <h2 class="screen-heading">The darkroom, in code</h2>
+            <p>Those three baths are set up in just a few lines. The <code>composer</code> is the darkroom; each <code>addPass</code> drops in another bath:</p>
+
+            <div class="translation-block animate-in">
+              <div class="translation-code">
+                <span class="translation-label">CODE</span>
+                <pre><code><span class="code-line"><span class="code-keyword">this</span>.composer = <span class="code-keyword">new</span> <span class="code-function">EffectComposer</span>(<span class="code-keyword">this</span>.renderer);</span>
+<span class="code-line"><span class="code-keyword">this</span>.composer.<span class="code-function">addPass</span>(<span class="code-keyword">new</span> <span class="code-function">RenderPass</span>(<span class="code-keyword">this</span>.scene, <span class="code-keyword">this</span>.camera));</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-keyword">this</span>.bloom = <span class="code-keyword">new</span> <span class="code-function">UnrealBloomPass</span>(</span>
+<span class="code-line">  <span class="code-keyword">new</span> THREE.<span class="code-function">Vector2</span>(window.innerWidth, window.innerHeight),</span>
+<span class="code-line">  <span class="code-number">0.75</span>, <span class="code-number">0.65</span>, <span class="code-number">0.28</span></span>
+<span class="code-line">);</span>
+<span class="code-line"><span class="code-keyword">this</span>.composer.<span class="code-function">addPass</span>(<span class="code-keyword">this</span>.bloom);</span>
+<span class="code-line"><span class="code-keyword">this</span>.composer.<span class="code-function">addPass</span>(<span class="code-keyword">new</span> <span class="code-function">OutputPass</span>());</span></code></pre>
+              </div>
+              <div class="translation-english">
+                <span class="translation-label">PLAIN ENGLISH</span>
+                <div class="translation-lines">
+                  <p class="tl">Build the darkroom (the "composer").</p>
+                  <p class="tl">Bath 1: draw the raw scene from the camera's point of view.</p>
+                  <p class="tl">&nbsp;</p>
+                  <p class="tl">Set up the glow bath, sized to the screen...</p>
+                  <p class="tl">&nbsp;</p>
+                  <p class="tl">...with three dials: how strong, how wide, and how bright a spot must be before it glows.</p>
+                  <p class="tl">&nbsp;</p>
+                  <p class="tl">Bath 2: add the glow bath.</p>
+                  <p class="tl">Bath 3: add the final color-and-brightness bath, which prints to screen.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="screen animate-in">
+            <h2 class="screen-heading">The most beautiful line in the game</h2>
+            <p>Here's the trick that ties the look to the feeling. Every frame, the glow's strength is set from one thing: how much light the player has left.</p>
+
+            <div class="translation-block animate-in">
+              <div class="translation-code">
+                <span class="translation-label">CODE</span>
+                <pre><code><span class="code-line"><span class="code-keyword">this</span>.bloom.strength = <span class="code-number">0.5</span> + light01 * <span class="code-number">0.7</span>;</span></code></pre>
+              </div>
+              <div class="translation-english">
+                <span class="translation-label">PLAIN ENGLISH</span>
+                <div class="translation-lines">
+                  <p class="tl">Set the glow strength based on the player's remaining light (a value from 0 to 1).</p>
+                  <p class="tl">Full light = a bright, blooming world. Fading light = a dimmer, lonelier one.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="callout callout-accent animate-in">
+              <div class="callout-icon">💡</div>
+              <div class="callout-content">
+                <strong class="callout-title">Aha: the mechanic and the mood are the same number</strong>
+                <p>The game never flashes "you're dying." It doesn't have to. As your light drains, the whole world literally dims around you. One value drives both the rule and the feeling — that's elegant design you can ask an AI to imitate: "tie the visual intensity to the player's health."</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="screen animate-in">
+            <h2 class="screen-heading">Decide like an engineer</h2>
+            <div class="quiz-container" id="quiz-module4">
+              <div class="quiz-question-block"
+                   data-correct="opt-c"
+                   data-explanation-right="Right. Bloom is the bath that makes bright things glow. If the scene renders but looks flat and matte, the most likely culprit is a missing (or misconfigured) bloom pass. You'd tell the AI: 'the objects render but there's no glow — check the bloom post-processing pass.'"
+                   data-explanation-wrong="Think about what creates the glow specifically. Fog controls murkiness, not glow. The camera controls your viewpoint, not shine. The soft light-bleed around bright objects comes from one place: the bloom post-processing pass. If it's flat, that's what to check.">
+                <h3 class="quiz-question">You ask an AI to build a glowing-neon scene. It renders fine, but everything looks flat and matte — no glow at all. What do you tell it to check first?</h3>
+                <div class="quiz-options">
+                  <button class="quiz-option" data-value="opt-a" onclick="selectOption(this)">
+                    <div class="quiz-option-radio"></div>
+                    <span>The fog settings</span>
+                  </button>
+                  <button class="quiz-option" data-value="opt-b" onclick="selectOption(this)">
+                    <div class="quiz-option-radio"></div>
+                    <span>The camera position</span>
+                  </button>
+                  <button class="quiz-option" data-value="opt-c" onclick="selectOption(this)">
+                    <div class="quiz-option-radio"></div>
+                    <span>The bloom post-processing pass</span>
+                  </button>
+                </div>
+                <div class="quiz-feedback"></div>
+              </div>
+
+              <button class="quiz-check-btn" onclick="checkQuiz('quiz-module4')">Check Answer</button>
+              <button class="quiz-reset-btn" onclick="resetQuiz('quiz-module4')">Try Again</button>
+            </div>
+          </section>
+
+        </div>
+      </div>
+    </section>
+    <section class="module" id="module-5" style="background: var(--color-bg-warm)">
+      <div class="module-content">
+        <header class="module-header animate-in">
+          <span class="module-number">05</span>
+          <h1 class="module-title">Clever Tricks &amp; The Bug</h1>
+          <p class="module-subtitle">How a few hundred objects fake an endless ocean — and the real bug that almost ruined the look.</p>
+        </header>
+
+        <div class="module-body">
+
+          <section class="screen animate-in">
+            <h2 class="screen-heading">Faking a crowd of thousands</h2>
+            <p>DEEPLIGHT looks like it has an endless ocean teeming with life. It doesn't. It has a small, fixed cast of extras — and two tricks that make them look infinite.</p>
+
+            <div class="pattern-cards stagger-children">
+              <div class="pattern-card animate-in" style="border-top: 3px solid var(--color-actor-5)">
+                <div class="pattern-icon" style="background: var(--color-actor-5)">👥</div>
+                <h4 class="pattern-title">Instancing</h4>
+                <p class="pattern-desc"><span class="term" data-definition="Instancing means drawing many copies of the same shape in a single command to the GPU, instead of one command per copy. It's the difference between 'draw this plankton 600 times' and 600 separate orders. Dramatically faster.">Instancing</span> draws all 600 plankton in one instruction to the GPU, instead of 600 separate ones. One order, a whole swarm.</p>
+              </div>
+              <div class="pattern-card animate-in" style="border-top: 3px solid var(--color-actor-2)">
+                <div class="pattern-icon" style="background: var(--color-actor-2)">🔁</div>
+                <h4 class="pattern-title">Recycling</h4>
+                <p class="pattern-desc">Like stage extras who run behind the set and re-enter from the other side, plankton that drift behind you are quietly teleported back out in front. The same few, forever.</p>
+              </div>
+            </div>
+
+            <div class="callout callout-info animate-in">
+              <div class="callout-icon">🧠</div>
+              <div class="callout-content">
+                <strong class="callout-title">Why not just make thousands?</strong>
+                <p>Every object a game tracks costs a little <span class="term" data-definition="Memory is your device's short-term workspace, where the program keeps everything it's actively using. Run out and things slow down or crash. Reusing a few objects instead of making endless new ones keeps memory use flat.">memory</span> and effort. Reusing a few hundred keeps the game fast on a phone. "Reuse, don't multiply" is a habit worth requesting from an AI.</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="screen animate-in">
+            <h2 class="screen-heading">Recycling, in code</h2>
+            <p>This is the whole recycling trick for one plankton, checked every frame:</p>
+
+            <div class="translation-block animate-in">
+              <div class="translation-code">
+                <span class="translation-label">CODE</span>
+                <pre><code><span class="code-line"><span class="code-keyword">if</span> (distSq &lt; collectR2) {</span>
+<span class="code-line">  result.collected++;</span>
+<span class="code-line">  <span class="code-keyword">this</span>.<span class="code-function">_spawnBurst</span>(d.pos);</span>
+<span class="code-line">  <span class="code-function">discAhead</span>(d.pos, playerPos, forward, <span class="code-number">45</span>, <span class="code-number">78</span>, <span class="code-number">24</span>);</span>
+<span class="code-line">} <span class="code-keyword">else if</span> (along &lt; <span class="code-number">-14</span>) {</span>
+<span class="code-line">  <span class="code-function">discAhead</span>(d.pos, playerPos, forward, <span class="code-number">45</span>, <span class="code-number">78</span>, <span class="code-number">24</span>);</span>
+<span class="code-line">}</span></code></pre>
+              </div>
+              <div class="translation-english">
+                <span class="translation-label">PLAIN ENGLISH</span>
+                <div class="translation-lines">
+                  <p class="tl">If the jellyfish is close enough to touch this plankton...</p>
+                  <p class="tl">...count it as eaten...</p>
+                  <p class="tl">...pop a little spark where it was...</p>
+                  <p class="tl">...and move this same plankton far ahead, out in front again.</p>
+                  <p class="tl">Otherwise, if it has drifted well behind you...</p>
+                  <p class="tl">...also move it ahead (no point drawing what you can't see).</p>
+                  <p class="tl">The same plankton, reused for the entire dive.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="screen animate-in">
+            <h2 class="screen-heading">A true story: the night of the squares</h2>
+            <p>When DEEPLIGHT was first built, the bubble trail rendered as ugly hard <strong>white squares</strong> instead of soft round bubbles. It's a famous beginner trap in 3D graphics. See if you can spot what's wrong with the original trail code:</p>
+
+            <div class="bug-challenge animate-in">
+              <h3>Click the line where the bug lives:</h3>
+              <div class="bug-code">
+                <div class="bug-line" data-line="1" onclick="checkBugLine(this, false)" data-hint="Not quite — this line just says 'make a material for points.' The problem is about what shape each point ends up being. Look at the list of ingredients.">
+                  <span class="line-num">1</span>
+                  <code>const mat = new THREE.PointsMaterial({</code>
+                </div>
+                <div class="bug-line bug-target" data-line="2" onclick="checkBugLine(this, true)" data-explanation="The bug is what's MISSING here. A 'point' has no shape of its own — the GPU draws it as a square by default. This list of ingredients never gives it a round texture (a 'map'), so every bubble is a hard square. The fix was adding map: glowTexture() — a soft round image — to this exact list.">
+                  <span class="line-num">2</span>
+                  <code>  color: 0x9ff4ff, size: 0.16, transparent: true, opacity: 0.6,</code>
+                </div>
+                <div class="bug-line" data-line="3" onclick="checkBugLine(this, false)" data-hint="Close, but these settings (additive blending, depth) affect how the bubbles blend with light — not whether they're round or square. The missing ingredient is one line up.">
+                  <span class="line-num">3</span>
+                  <code>  depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: true,</code>
+                </div>
+                <div class="bug-line" data-line="4" onclick="checkBugLine(this, false)" data-hint="That's just the closing bracket — it ends the list. The bug is inside the list itself: an ingredient that was never added.">
+                  <span class="line-num">4</span>
+                  <code>});</code>
+                </div>
+              </div>
+              <div class="bug-feedback" id="bug-feedback"></div>
+            </div>
+          </section>
+
+          <section class="screen animate-in">
+            <h2 class="screen-heading">The fix: give each point a round shape</h2>
+            <p>The cure was to hand-draw a soft round glow — a white dot that fades to nothing at the edges — and use it as the shape of every particle. It's made on the spot, with no image file:</p>
+
+            <div class="translation-block animate-in">
+              <div class="translation-code">
+                <span class="translation-label">CODE</span>
+                <pre><code><span class="code-line"><span class="code-keyword">const</span> g = ctx.<span class="code-function">createRadialGradient</span>(size / <span class="code-number">2</span>, size / <span class="code-number">2</span>, <span class="code-number">0</span>, size / <span class="code-number">2</span>, size / <span class="code-number">2</span>, size / <span class="code-number">2</span>);</span>
+<span class="code-line">g.<span class="code-function">addColorStop</span>(<span class="code-number">0.0</span>, <span class="code-string">'rgba(255,255,255,1)'</span>);</span>
+<span class="code-line">g.<span class="code-function">addColorStop</span>(<span class="code-number">0.55</span>, <span class="code-string">'rgba(255,255,255,0.18)'</span>);</span>
+<span class="code-line">g.<span class="code-function">addColorStop</span>(<span class="code-number">1.0</span>, <span class="code-string">'rgba(255,255,255,0)'</span>);</span></code></pre>
+              </div>
+              <div class="translation-english">
+                <span class="translation-label">PLAIN ENGLISH</span>
+                <div class="translation-lines">
+                  <p class="tl">Make a circle of color that radiates out from the center.</p>
+                  <p class="tl">Dead center: solid white.</p>
+                  <p class="tl">Most of the way out: barely visible.</p>
+                  <p class="tl">At the very edge: completely see-through. The result is a soft round dot — a bubble, not a square.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="callout callout-accent animate-in">
+              <div class="callout-icon">🔎</div>
+              <div class="callout-content">
+                <strong class="callout-title">The lesson that survives the bug</strong>
+                <p>The code <em>compiled fine</em>. It only looked wrong once you saw it move. Some bugs are invisible to the computer and only visible to a human eye — which is exactly why testing by <em>looking</em> matters, and why a screenshot can find what no error message will.</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="screen animate-in">
+            <h2 class="screen-heading">Putting it together</h2>
+            <div class="quiz-container" id="quiz-module5">
+              <div class="quiz-question-block"
+                   data-correct="opt-b"
+                   data-explanation-right="Exactly. The ocean is a small fixed cast that gets teleported back in front of you when it falls behind — instancing draws them cheaply, recycling makes them feel endless. That's why it stays smooth even on a phone."
+                   data-explanation-wrong="Think back to the stage-extras trick. Constantly creating new objects would slowly eat memory until the game stuttered — the opposite of what DEEPLIGHT does. It keeps a small fixed cast and reuses them, moving ones that fall behind back out in front.">
+                <h3 class="quiz-question">DEEPLIGHT feels like an endless ocean of life, yet runs smoothly on a phone for ages. What's the trick?</h3>
+                <div class="quiz-options">
+                  <button class="quiz-option" data-value="opt-a" onclick="selectOption(this)">
+                    <div class="quiz-option-radio"></div>
+                    <span>It constantly creates brand-new plankton as you swim</span>
+                  </button>
+                  <button class="quiz-option" data-value="opt-b" onclick="selectOption(this)">
+                    <div class="quiz-option-radio"></div>
+                    <span>It reuses a small fixed set, teleporting ones that fall behind back out in front</span>
+                  </button>
+                  <button class="quiz-option" data-value="opt-c" onclick="selectOption(this)">
+                    <div class="quiz-option-radio"></div>
+                    <span>It loads one enormous file with millions of plankton in it</span>
+                  </button>
+                </div>
+                <div class="quiz-feedback"></div>
+              </div>
+
+              <button class="quiz-check-btn" onclick="checkQuiz('quiz-module5')">Check Answer</button>
+              <button class="quiz-reset-btn" onclick="resetQuiz('quiz-module5')">Try Again</button>
+            </div>
+
+            <div class="callout callout-info animate-in" style="margin-top: var(--space-8)">
+              <div class="callout-icon">🪼</div>
+              <div class="callout-content">
+                <strong class="callout-title">You can now read this game</strong>
+                <p>You followed a button into code, met the crew, watched one heartbeat, saw how the glow is made, and caught a real bug. That's enough to open any of the six files and have a fighting chance of knowing what you're looking at — and to tell an AI exactly where to change things.</p>
+              </div>
+            </div>
+          </section>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+</body>
+</html>

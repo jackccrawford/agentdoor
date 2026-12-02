@@ -1,0 +1,167 @@
+    <section class="module" id="module-5" style="background: var(--color-bg-warm)">
+      <div class="module-content">
+        <header class="module-header animate-in">
+          <span class="module-number">05</span>
+          <h1 class="module-title">Clever Tricks &amp; The Bug</h1>
+          <p class="module-subtitle">How a few hundred objects fake an endless ocean — and the real bug that almost ruined the look.</p>
+        </header>
+
+        <div class="module-body">
+
+          <section class="screen animate-in">
+            <h2 class="screen-heading">Faking a crowd of thousands</h2>
+            <p>DEEPLIGHT looks like it has an endless ocean teeming with life. It doesn't. It has a small, fixed cast of extras — and two tricks that make them look infinite.</p>
+
+            <div class="pattern-cards stagger-children">
+              <div class="pattern-card animate-in" style="border-top: 3px solid var(--color-actor-5)">
+                <div class="pattern-icon" style="background: var(--color-actor-5)">👥</div>
+                <h4 class="pattern-title">Instancing</h4>
+                <p class="pattern-desc"><span class="term" data-definition="Instancing means drawing many copies of the same shape in a single command to the GPU, instead of one command per copy. It's the difference between 'draw this plankton 600 times' and 600 separate orders. Dramatically faster.">Instancing</span> draws all 600 plankton in one instruction to the GPU, instead of 600 separate ones. One order, a whole swarm.</p>
+              </div>
+              <div class="pattern-card animate-in" style="border-top: 3px solid var(--color-actor-2)">
+                <div class="pattern-icon" style="background: var(--color-actor-2)">🔁</div>
+                <h4 class="pattern-title">Recycling</h4>
+                <p class="pattern-desc">Like stage extras who run behind the set and re-enter from the other side, plankton that drift behind you are quietly teleported back out in front. The same few, forever.</p>
+              </div>
+            </div>
+
+            <div class="callout callout-info animate-in">
+              <div class="callout-icon">🧠</div>
+              <div class="callout-content">
+                <strong class="callout-title">Why not just make thousands?</strong>
+                <p>Every object a game tracks costs a little <span class="term" data-definition="Memory is your device's short-term workspace, where the program keeps everything it's actively using. Run out and things slow down or crash. Reusing a few objects instead of making endless new ones keeps memory use flat.">memory</span> and effort. Reusing a few hundred keeps the game fast on a phone. "Reuse, don't multiply" is a habit worth requesting from an AI.</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="screen animate-in">
+            <h2 class="screen-heading">Recycling, in code</h2>
+            <p>This is the whole recycling trick for one plankton, checked every frame:</p>
+
+            <div class="translation-block animate-in">
+              <div class="translation-code">
+                <span class="translation-label">CODE</span>
+                <pre><code><span class="code-line"><span class="code-keyword">if</span> (distSq &lt; collectR2) {</span>
+<span class="code-line">  result.collected++;</span>
+<span class="code-line">  <span class="code-keyword">this</span>.<span class="code-function">_spawnBurst</span>(d.pos);</span>
+<span class="code-line">  <span class="code-function">discAhead</span>(d.pos, playerPos, forward, <span class="code-number">45</span>, <span class="code-number">78</span>, <span class="code-number">24</span>);</span>
+<span class="code-line">} <span class="code-keyword">else if</span> (along &lt; <span class="code-number">-14</span>) {</span>
+<span class="code-line">  <span class="code-function">discAhead</span>(d.pos, playerPos, forward, <span class="code-number">45</span>, <span class="code-number">78</span>, <span class="code-number">24</span>);</span>
+<span class="code-line">}</span></code></pre>
+              </div>
+              <div class="translation-english">
+                <span class="translation-label">PLAIN ENGLISH</span>
+                <div class="translation-lines">
+                  <p class="tl">If the jellyfish is close enough to touch this plankton...</p>
+                  <p class="tl">...count it as eaten...</p>
+                  <p class="tl">...pop a little spark where it was...</p>
+                  <p class="tl">...and move this same plankton far ahead, out in front again.</p>
+                  <p class="tl">Otherwise, if it has drifted well behind you...</p>
+                  <p class="tl">...also move it ahead (no point drawing what you can't see).</p>
+                  <p class="tl">The same plankton, reused for the entire dive.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="screen animate-in">
+            <h2 class="screen-heading">A true story: the night of the squares</h2>
+            <p>When DEEPLIGHT was first built, the bubble trail rendered as ugly hard <strong>white squares</strong> instead of soft round bubbles. It's a famous beginner trap in 3D graphics. See if you can spot what's wrong with the original trail code:</p>
+
+            <div class="bug-challenge animate-in">
+              <h3>Click the line where the bug lives:</h3>
+              <div class="bug-code">
+                <div class="bug-line" data-line="1" onclick="checkBugLine(this, false)" data-hint="Not quite — this line just says 'make a material for points.' The problem is about what shape each point ends up being. Look at the list of ingredients.">
+                  <span class="line-num">1</span>
+                  <code>const mat = new THREE.PointsMaterial({</code>
+                </div>
+                <div class="bug-line bug-target" data-line="2" onclick="checkBugLine(this, true)" data-explanation="The bug is what's MISSING here. A 'point' has no shape of its own — the GPU draws it as a square by default. This list of ingredients never gives it a round texture (a 'map'), so every bubble is a hard square. The fix was adding map: glowTexture() — a soft round image — to this exact list.">
+                  <span class="line-num">2</span>
+                  <code>  color: 0x9ff4ff, size: 0.16, transparent: true, opacity: 0.6,</code>
+                </div>
+                <div class="bug-line" data-line="3" onclick="checkBugLine(this, false)" data-hint="Close, but these settings (additive blending, depth) affect how the bubbles blend with light — not whether they're round or square. The missing ingredient is one line up.">
+                  <span class="line-num">3</span>
+                  <code>  depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: true,</code>
+                </div>
+                <div class="bug-line" data-line="4" onclick="checkBugLine(this, false)" data-hint="That's just the closing bracket — it ends the list. The bug is inside the list itself: an ingredient that was never added.">
+                  <span class="line-num">4</span>
+                  <code>});</code>
+                </div>
+              </div>
+              <div class="bug-feedback" id="bug-feedback"></div>
+            </div>
+          </section>
+
+          <section class="screen animate-in">
+            <h2 class="screen-heading">The fix: give each point a round shape</h2>
+            <p>The cure was to hand-draw a soft round glow — a white dot that fades to nothing at the edges — and use it as the shape of every particle. It's made on the spot, with no image file:</p>
+
+            <div class="translation-block animate-in">
+              <div class="translation-code">
+                <span class="translation-label">CODE</span>
+                <pre><code><span class="code-line"><span class="code-keyword">const</span> g = ctx.<span class="code-function">createRadialGradient</span>(size / <span class="code-number">2</span>, size / <span class="code-number">2</span>, <span class="code-number">0</span>, size / <span class="code-number">2</span>, size / <span class="code-number">2</span>, size / <span class="code-number">2</span>);</span>
+<span class="code-line">g.<span class="code-function">addColorStop</span>(<span class="code-number">0.0</span>, <span class="code-string">'rgba(255,255,255,1)'</span>);</span>
+<span class="code-line">g.<span class="code-function">addColorStop</span>(<span class="code-number">0.55</span>, <span class="code-string">'rgba(255,255,255,0.18)'</span>);</span>
+<span class="code-line">g.<span class="code-function">addColorStop</span>(<span class="code-number">1.0</span>, <span class="code-string">'rgba(255,255,255,0)'</span>);</span></code></pre>
+              </div>
+              <div class="translation-english">
+                <span class="translation-label">PLAIN ENGLISH</span>
+                <div class="translation-lines">
+                  <p class="tl">Make a circle of color that radiates out from the center.</p>
+                  <p class="tl">Dead center: solid white.</p>
+                  <p class="tl">Most of the way out: barely visible.</p>
+                  <p class="tl">At the very edge: completely see-through. The result is a soft round dot — a bubble, not a square.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="callout callout-accent animate-in">
+              <div class="callout-icon">🔎</div>
+              <div class="callout-content">
+                <strong class="callout-title">The lesson that survives the bug</strong>
+                <p>The code <em>compiled fine</em>. It only looked wrong once you saw it move. Some bugs are invisible to the computer and only visible to a human eye — which is exactly why testing by <em>looking</em> matters, and why a screenshot can find what no error message will.</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="screen animate-in">
+            <h2 class="screen-heading">Putting it together</h2>
+            <div class="quiz-container" id="quiz-module5">
+              <div class="quiz-question-block"
+                   data-correct="opt-b"
+                   data-explanation-right="Exactly. The ocean is a small fixed cast that gets teleported back in front of you when it falls behind — instancing draws them cheaply, recycling makes them feel endless. That's why it stays smooth even on a phone."
+                   data-explanation-wrong="Think back to the stage-extras trick. Constantly creating new objects would slowly eat memory until the game stuttered — the opposite of what DEEPLIGHT does. It keeps a small fixed cast and reuses them, moving ones that fall behind back out in front.">
+                <h3 class="quiz-question">DEEPLIGHT feels like an endless ocean of life, yet runs smoothly on a phone for ages. What's the trick?</h3>
+                <div class="quiz-options">
+                  <button class="quiz-option" data-value="opt-a" onclick="selectOption(this)">
+                    <div class="quiz-option-radio"></div>
+                    <span>It constantly creates brand-new plankton as you swim</span>
+                  </button>
+                  <button class="quiz-option" data-value="opt-b" onclick="selectOption(this)">
+                    <div class="quiz-option-radio"></div>
+                    <span>It reuses a small fixed set, teleporting ones that fall behind back out in front</span>
+                  </button>
+                  <button class="quiz-option" data-value="opt-c" onclick="selectOption(this)">
+                    <div class="quiz-option-radio"></div>
+                    <span>It loads one enormous file with millions of plankton in it</span>
+                  </button>
+                </div>
+                <div class="quiz-feedback"></div>
+              </div>
+
+              <button class="quiz-check-btn" onclick="checkQuiz('quiz-module5')">Check Answer</button>
+              <button class="quiz-reset-btn" onclick="resetQuiz('quiz-module5')">Try Again</button>
+            </div>
+
+            <div class="callout callout-info animate-in" style="margin-top: var(--space-8)">
+              <div class="callout-icon">🪼</div>
+              <div class="callout-content">
+                <strong class="callout-title">You can now read this game</strong>
+                <p>You followed a button into code, met the crew, watched one heartbeat, saw how the glow is made, and caught a real bug. That's enough to open any of the six files and have a fighting chance of knowing what you're looking at — and to tell an AI exactly where to change things.</p>
+              </div>
+            </div>
+          </section>
+
+        </div>
+      </div>
+    </section>

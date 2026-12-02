@@ -1,0 +1,165 @@
+    <section class="module" id="module-3" style="background: var(--color-bg-warm)">
+      <div class="module-content">
+        <header class="module-header animate-in">
+          <span class="module-number">03</span>
+          <h1 class="module-title">The Heartbeat</h1>
+          <p class="module-subtitle">A game is a flipbook drawn 60 times a second. Here's what happens on every page.</p>
+        </header>
+
+        <div class="module-body">
+
+          <section class="screen animate-in">
+            <h2 class="screen-heading">A flipbook, flipping fast</h2>
+            <p>Animation is an illusion. A flipbook is just still drawings; flip them fast enough and the eye sees motion. A game is the same — except it draws each new page <em>live</em>, roughly 60 times every second.</p>
+            <p>In DEEPLIGHT, one function does this forever. It draws a page, then asks the browser to call it again for the next page. That repeating function is the <span class="term" data-definition="The game loop is a function that runs over and over, once per frame, for as long as the game is open. Each pass moves everything a tiny bit and redraws the screen. Almost every game ever made has one at its core.">game loop</span>.</p>
+
+            <div class="callout callout-info animate-in">
+              <div class="callout-icon">🎞️</div>
+              <div class="callout-content">
+                <strong class="callout-title">One page = one "frame"</strong>
+                <p>Engineers call each page a <span class="term" data-definition="A frame is one drawn image of the game — one page of the flipbook. '60 frames per second' means the screen is redrawn 60 times every second. Higher is smoother.">frame</span>. When someone says a game "runs at 60 FPS," they mean it draws 60 frames per second.</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="screen animate-in">
+            <h2 class="screen-heading">The problem of uneven pages</h2>
+            <p>Not every page takes the same time to draw. A slow computer might draw 30 pages a second; a fast one, 120. If you moved the jellyfish "one step per page," it would swim twice as fast on the fast machine. Unfair.</p>
+            <p>The fix is a small number called <span class="term" data-definition="Delta time (often written 'dt') is how many seconds passed since the last frame. Multiplying movement by dt means things move by real time, not by frame count — so the game runs at the same speed on a slow or fast computer.">delta time</span> — "how much real time passed since the last page." Every movement is multiplied by it, so motion is measured in <em>seconds</em>, not pages.</p>
+
+            <div class="translation-block animate-in">
+              <div class="translation-code">
+                <span class="translation-label">CODE</span>
+                <pre><code><span class="code-line"><span class="code-keyword">const</span> dt = Math.<span class="code-function">min</span>(<span class="code-keyword">this</span>.clock.<span class="code-function">getDelta</span>(), <span class="code-number">0.05</span>);</span></code></pre>
+              </div>
+              <div class="translation-english">
+                <span class="translation-label">PLAIN ENGLISH</span>
+                <div class="translation-lines">
+                  <p class="tl">Ask "how long since the last frame?" — but never let it report more than 0.05 seconds.</p>
+                  <p class="tl">(That cap stops the game from "teleporting" if the browser freezes for a moment, e.g. when you switch tabs.)</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="screen animate-in">
+            <h2 class="screen-heading">One frame, start to finish</h2>
+            <p>Every single frame, the Director calls the crew in the same order and reacts to what comes back. Step through one heartbeat:</p>
+
+            <div class="flow-animation animate-in" data-steps='[
+              {"highlight":"flow-actor-1","label":"A new frame begins. The Director wakes up and checks the clock for delta time."},
+              {"highlight":"flow-actor-2","label":"Move the player: read the mouse, swim forward, drain a little light.","packet":true,"from":"actor-1","to":"actor-2"},
+              {"highlight":"flow-actor-3","label":"Update the ocean: drift the plankton, move predators, check every collision.","packet":true,"from":"actor-1","to":"actor-3"},
+              {"highlight":"flow-actor-1","label":"The Field reports back: you ate 2 plankton, and you were not bitten.","packet":true,"from":"actor-3","to":"actor-1"},
+              {"highlight":"flow-actor-1","label":"The Director reacts: add to the score, refill the light, play the blip."},
+              {"highlight":"flow-actor-4","label":"Tell World to redraw the whole scene with everything in its new position.","packet":true,"from":"actor-1","to":"actor-4"},
+              {"highlight":"flow-actor-5","label":"Update the score and depth text. Then wait for the next frame and do it all again.","packet":true,"from":"actor-1","to":"actor-5"}
+            ]'>
+              <div class="flow-actors">
+                <div class="flow-actor" id="flow-actor-1">
+                  <div class="flow-actor-icon" style="background: var(--color-actor-1)">🎬</div>
+                  <span>Director</span>
+                </div>
+                <div class="flow-actor" id="flow-actor-2">
+                  <div class="flow-actor-icon" style="background: var(--color-actor-3)">🪼</div>
+                  <span>Player</span>
+                </div>
+                <div class="flow-actor" id="flow-actor-3">
+                  <div class="flow-actor-icon" style="background: var(--color-actor-5)">🌿</div>
+                  <span>Field</span>
+                </div>
+                <div class="flow-actor" id="flow-actor-4">
+                  <div class="flow-actor-icon" style="background: var(--color-actor-2)">🌊</div>
+                  <span>World</span>
+                </div>
+                <div class="flow-actor" id="flow-actor-5">
+                  <div class="flow-actor-icon" style="background: var(--color-info)">📊</div>
+                  <span>HUD</span>
+                </div>
+              </div>
+              <div class="flow-packet" id="flow-packet"></div>
+              <div class="flow-step-label" id="flow-label">Click "Next Step" to begin</div>
+              <div class="flow-controls">
+                <button class="btn flow-next-btn">Next Step</button>
+                <button class="btn flow-reset-btn">Restart</button>
+                <span class="flow-progress"></span>
+              </div>
+            </div>
+          </section>
+
+          <section class="screen animate-in">
+            <h2 class="screen-heading">How the crew "talks": reports, not shouting</h2>
+            <p>Notice step 4 above. The Field doesn't reach into the score and change it. It just <em>reports</em> what happened, and the Director decides what to do. Here is that exact handoff:</p>
+
+            <div class="translation-block animate-in">
+              <div class="translation-code">
+                <span class="translation-label">CODE</span>
+                <pre><code><span class="code-line"><span class="code-keyword">const</span> ev = <span class="code-keyword">this</span>.field.<span class="code-function">update</span>(dt, t, <span class="code-keyword">this</span>.player, <span class="code-keyword">this</span>.player.forward, depth01);</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-keyword">if</span> (ev.collected &gt; <span class="code-number">0</span>) {</span>
+<span class="code-line">  <span class="code-keyword">const</span> value = Math.<span class="code-function">round</span>(<span class="code-number">10</span> * (<span class="code-number">1</span> + depth01 * <span class="code-number">4</span>)) * ev.collected;</span>
+<span class="code-line">  <span class="code-keyword">this</span>.score += value;</span>
+<span class="code-line">  <span class="code-keyword">this</span>.player.<span class="code-function">feed</span>(FEED_GAIN * ev.collected);</span>
+<span class="code-line">}</span>
+<span class="code-line"><span class="code-keyword">if</span> (ev.hit) {</span>
+<span class="code-line">  <span class="code-keyword">this</span>.player.<span class="code-function">damage</span>(HIT_LOSS);</span>
+<span class="code-line">}</span></code></pre>
+              </div>
+              <div class="translation-english">
+                <span class="translation-label">PLAIN ENGLISH</span>
+                <div class="translation-lines">
+                  <p class="tl">Ask the Field to update, and catch its report in a variable called <code>ev</code> (for "events").</p>
+                  <p class="tl">&nbsp;</p>
+                  <p class="tl">If the report says you collected at least one plankton...</p>
+                  <p class="tl">...work out how much it's worth (more, the deeper you are)...</p>
+                  <p class="tl">...add that to the score...</p>
+                  <p class="tl">...and refill the player's light a little.</p>
+                  <p class="tl">&nbsp;</p>
+                  <p class="tl">If the report says you got hit by a predator...</p>
+                  <p class="tl">...drain a chunk of the player's light.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="callout callout-accent animate-in">
+              <div class="callout-icon">💡</div>
+              <div class="callout-content">
+                <strong class="callout-title">Aha: this is "who's allowed to change what"</strong>
+                <p>The Field detects; the Director decides. Keeping the "noticing" separate from the "reacting" is why you can change the scoring rule in one place without touching how collisions are detected. This pattern shows up everywhere in software.</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="screen animate-in">
+            <h2 class="screen-heading">Debug like an engineer</h2>
+            <div class="quiz-container" id="quiz-module3">
+              <div class="quiz-question-block"
+                   data-correct="opt-b"
+                   data-explanation-right="Exactly. The sound and the score are triggered in the same place — the 'if you collected something' block in the loop. If the blip plays, collisions are working, so the bug is in how the Director reacts to the report, right where the score is added. You would point the AI straight there."
+                   data-explanation-wrong="Trace what you know: the blip plays, so the Field IS detecting the catch and reporting it. That rules out the collision code. The score and the blip are triggered together — so the broken step is where the Director reacts to the report and updates the score, in the loop.">
+                <h3 class="quiz-question">A player reports: "eating plankton plays the blip sound, but my score never goes up." Based on how the crew talks, where do you look first?</h3>
+                <div class="quiz-options">
+                  <button class="quiz-option" data-value="opt-a" onclick="selectOption(this)">
+                    <div class="quiz-option-radio"></div>
+                    <span>The collision detection in the Field — it must not be noticing the catch</span>
+                  </button>
+                  <button class="quiz-option" data-value="opt-b" onclick="selectOption(this)">
+                    <div class="quiz-option-radio"></div>
+                    <span>The Director's reaction to the report — the line that adds to the score</span>
+                  </button>
+                  <button class="quiz-option" data-value="opt-c" onclick="selectOption(this)">
+                    <div class="quiz-option-radio"></div>
+                    <span>The HUD — the score text must be drawing wrong</span>
+                  </button>
+                </div>
+                <div class="quiz-feedback"></div>
+              </div>
+
+              <button class="quiz-check-btn" onclick="checkQuiz('quiz-module3')">Check Answer</button>
+              <button class="quiz-reset-btn" onclick="resetQuiz('quiz-module3')">Try Again</button>
+            </div>
+          </section>
+
+        </div>
+      </div>
+    </section>
